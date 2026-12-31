@@ -1,11 +1,29 @@
 # Zombie Shooter 3D
 
-A browser-based 3D FPS zombie survival game built with Three.js.
+A browser-based 3D FPS zombie survival game built with Three.js (r128, inlined — no build step).
 
 ## Play
 
 Open `index.html` in a desktop browser, or `mobile.html` on a phone.
 Play on [GitHub Pages](https://khannudomvirak.github.io/Zombie-Shooter/).
+
+Both files run offline: Three.js is inlined in each HTML file.
+
+## Desktop UI (`index.html`)
+
+- **Sidebar start screen** with navigation to the **Black Market** and **Armory**.
+- **Black Market**: buy permanent upgrades with scrap earned from kills.
+- **Armory**: equip attachments per weapon (scope, suppressor, extended mag). Stats shown in the menu come from the live weapon values.
+- **Settings**: mouse sensitivity, volume, and field of view.
+- **Tactical HUD**: radar, health, wave counter, weapon slots, ammo, survival timer, damage direction indicator, and hit markers.
+- **Mission Failed** summary: kills, accuracy, wave reached, and scrap earned.
+- Progress (scrap, upgrades, attachments) is saved in the browser under `deadSectorProgress_v1`. Clear that key to reset.
+
+Gameplay feedback: headshots deal 3x damage, blood particles, bullet holes, bullet decals, screen shake, footsteps, and a 4x sniper scope.
+
+### No WebGL? No problem
+
+The game tries WebGL first. If WebGL is not available, it falls back to a 2D Canvas view. The game still boots and plays, but the view is pseudo-3D.
 
 ## Controls
 
@@ -16,6 +34,7 @@ Play on [GitHub Pages](https://khannudomvirak.github.io/Zombie-Shooter/).
 | WASD | Move |
 | Mouse | Look |
 | Left Click | Shoot |
+| Right Click | Toggle sniper 4x zoom |
 | Shift | Sprint |
 | 1-4 / Scroll | Switch weapon |
 | R | Reload |
@@ -32,6 +51,8 @@ Play on [GitHub Pages](https://khannudomvirak.github.io/Zombie-Shooter/).
 | RELOAD button | Reload |
 | SPRINT button | Toggle sprint |
 
+`mobile.html` uses an older, simpler UI than `index.html`. It does not have the Black Market, Armory, sniper zoom, headshots, or the advanced zombie steering.
+
 ## Weapons
 
 | Weapon | Damage | Fire Rate | Magazine | Reserve |
@@ -41,13 +62,29 @@ Play on [GitHub Pages](https://khannudomvirak.github.io/Zombie-Shooter/).
 | Shotgun | 2×3 pellets | Semi | 4 | 16 |
 | Sniper | 5 | Semi | 3 | 12 |
 
+Weapon values above are the base values. Market upgrades and Armory attachments change them in play.
+
+## Progression
+
+- **Scrap**: earned when a zombie dies.
+- **Black Market upgrades**:
+  - Hollow Point — +15% damage for all weapons.
+  - HE Core V2 — +10% fire rate for automatic weapons.
+  - Titan Hull X1 — +25 maximum health.
+  - Bandolier V2 — +25% reserve ammo for all weapons.
+  - Salvage Rig — +25% scrap earned.
+- **Armory attachments** (per weapon):
+  - Thermal Scope — spread reduced by 35%.
+  - Suppressor — damage reduced by 10%.
+  - Extended Mag — magazine capacity increased by 25%.
+
 ## Zombies
 
-Five visual types with varied stats — normal, fat (high HP), tall (ranged), runner (fast), tank (very high HP, slow). Zombies chase the player, deal contact damage, and scale in number each wave.
+Five visual types with varied stats — normal, fat (high HP), tall (ranged), runner (fast), tank (very high HP, slow). Zombies chase the player, deal contact damage, and scale in number each wave. On desktop they also steer around obstacles and flank the player.
 
 ## Supply Drops
 
-Each zombie drops one supply on death:
+Each zombie drops one supply on death.
 
 | Drop | Chance | Amount | Visual |
 |------|--------|--------|--------|
@@ -68,3 +105,14 @@ Ammo pickups fill the magazine first, then overflow to reserve.
 | Wave Growth Multiplier | 1.5× | 2× | 3× |
 | Spawn Interval | 800ms | 600ms | 400ms |
 | Max Zombies Per Wave | 20 | 30 | 45 |
+
+Settings and difficulty reset on reload. Only desktop market/armory progress is saved.
+
+## Project layout
+
+- `index.html` — desktop game: UI, CSS, game logic, and inlined Three.js.
+- `mobile.html` — touch-control version (older UI and simpler logic).
+- `stitch-screens/` — reference design screens.
+- `shotgun.mp3` — shotgun shot sound, loaded from the repo root.
+- `sound effects/` — source sound files.
+- `AGENTS.md` — notes for coding agents.
