@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SECTOR_09 | BLACK MARKET</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glitch-overlay {
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.05) 0px,
+                rgba(0, 0, 0, 0.05) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(76, 227, 70, 0.1);
+            position: absolute;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        .industrial-border {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.8);
+        }
+        .bolt {
+            width: 4px;
+            height: 4px;
+            background: #4A4A4A;
+            border-radius: 1px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#75ff68",
+                        "on-secondary": "#003a03",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface-container-low": "#1b1c1c",
+                        "surface-container": "#1f2020",
+                        "tertiary": "#c8c6c5",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#ffc8c2",
+                        "background": "#131314",
+                        "on-surface-variant": "#e2beba",
+                        "tertiary-container": "#5d5c5c",
+                        "on-secondary-fixed": "#002201",
+                        "surface-bright": "#393939",
+                        "surface-tint": "#ffb4ac",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "on-tertiary": "#313030",
+                        "on-surface": "#e4e2e2",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#003f03",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed": "#410003",
+                        "surface": "#131314",
+                        "surface-variant": "#343535",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-background": "#e4e2e2",
+                        "surface-container-highest": "#343535",
+                        "inverse-on-surface": "#303030",
+                        "on-tertiary-container": "#d7d5d4",
+                        "primary-fixed": "#ffdad6",
+                        "on-primary-fixed-variant": "#92030f",
+                        "secondary-container": "#04b71a",
+                        "primary-container": "#b22222",
+                        "secondary": "#4ce346",
+                        "surface-dim": "#131314",
+                        "inverse-surface": "#e4e2e2",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "outline-variant": "#5a403e",
+                        "primary": "#ffb4ac",
+                        "inverse-primary": "#b52424",
+                        "secondary-fixed-dim": "#4ce346",
+                        "on-primary": "#690007",
+                        "on-secondary-fixed-variant": "#005306",
+                        "outline": "#aa8986"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "48px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Bebas Neue"],
+                        "body-lg": ["Geist"],
+                        "headline-lg-mobile": ["Bebas Neue"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Bebas Neue"],
+                        "display-lg": ["Bebas Neue"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter py-2 bg-surface-container-low dark:bg-surface-container-low border-b-2 border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md text-primary tracking-wider uppercase">SECTOR_09</span>
+<div class="hidden md:flex gap-6 items-center ml-8">
+<a class="text-primary font-bold font-label-md text-label-md hover:text-primary transition-colors" href="#">BLACK MARKET</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">INTEL</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">SAFEHOUSE</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end mr-4">
+<span class="font-label-sm text-label-sm text-secondary">SCRAP_RESERVE</span>
+<span class="font-headline-md text-headline-md text-secondary">14,250</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2">radio</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2">settings</button>
+</div>
+</header>
+<!-- Side Navigation Bar (Desktop) -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col z-40 bg-surface-container-highest dark:bg-surface-container-highest w-64 border-r-2 border-outline-variant pt-20">
+<div class="p-6 border-b border-outline-variant">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 bg-surface-variant border border-outline flex items-center justify-center overflow-hidden">
+<img alt="Survivor Profile" class="w-full h-full object-cover grayscale opacity-80" data-alt="A gritty, cinematic portrait of a post-apocalyptic survivor wearing a weathered gas mask and tactical gear. The lighting is harsh and high-contrast, coming from a single side source, casting deep shadows. The background is a dark, industrial interior with rusted metal pipes. The overall aesthetic is dark, moody, and low-tech military." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD9vp_eRQqlDt8Aq-ufLu65-L9zBLa3UfMoZcj6tINlSSJoz2pO6pzMd5CeqEA-OmoKfZ_Sx0OM-eazsq0LrjnEPSTC4BVz1MZ9wxwKpSPemsFa_433eRxnWXhDMinCHuLl7nMwdQwp7QX9-lbuZjBDAXgck8IeXu6LcKbuxTCGq32enalsiDQGWm1k0ZcY0R_nU0sqxgm9L7_ObFmMZTWzlzzVWQXEVPeS4ZksIgLm5k76rK77YGFSdI1KvaeygP6ylrFdQISzvtV"/>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-tighter">OPERATIVE_01</h3>
+<p class="font-label-sm text-label-sm text-primary uppercase">STATUS: INFECTED</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 mt-4">
+<a class="flex items-center gap-3 text-on-surface p-4 hover:bg-surface-variant transition-all duration-100 ease-in-out" href="#">
+<span class="material-symbols-outlined">backpack</span>
+<span class="font-label-md text-label-md uppercase">LOADOUT</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-none border-l-4 border-secondary-fixed p-4 transition-all duration-100 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md uppercase">STASH</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface p-4 hover:bg-surface-variant transition-all duration-100 ease-in-out" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-md text-label-md uppercase">SKILLS</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface p-4 hover:bg-surface-variant transition-all duration-100 ease-in-out" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md text-label-md uppercase">MAP</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-outline-variant bg-surface-container-lowest/50">
+<div class="text-xs font-label-sm text-on-surface-variant mb-2">ZONE_INTEGRITY</div>
+<div class="h-1 w-full bg-surface-variant relative overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary w-[42%]"></div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pt-24 pb-24 md:pb-8 md:pl-72 px-4 md:pr-8 max-w-[1600px] mx-auto min-h-screen">
+<!-- Header Section -->
+<section class="mb-8 relative p-6 bg-surface-container-high industrial-border">
+<div class="absolute top-2 left-2 bolt"></div>
+<div class="absolute top-2 right-2 bolt"></div>
+<div class="absolute bottom-2 left-2 bolt"></div>
+<div class="absolute bottom-2 right-2 bolt"></div>
+<div class="scanline"></div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface leading-none uppercase tracking-widest">BLACK_MARKET</h1>
+<p class="font-label-md text-label-md text-primary mt-1 uppercase">VENDOR_ID: KASPAROV_7 // LOCATION: UNKNOWN</p>
+</div>
+<div class="flex gap-2">
+<button class="px-6 py-2 bg-primary text-on-primary font-headline-md text-headline-md uppercase hover:opacity-80 active:scale-95 transition-all">SELL_CARGO</button>
+<button class="px-6 py-2 border-2 border-outline-variant text-on-surface font-headline-md text-headline-md uppercase hover:bg-surface-variant transition-all">REFRESH_LIST</button>
+</div>
+</div>
+</section>
+<!-- Category Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Category Sidebar -->
+<div class="lg:col-span-3 flex flex-col gap-4">
+<button class="group relative flex items-center justify-between p-4 bg-surface-container-highest industrial-border border-l-4 border-primary">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-headline-md text-headline-md uppercase">FIREPOWER</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary group-hover:translate-x-1 transition-transform">09</span>
+</button>
+<button class="group relative flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">shield</span>
+<span class="font-headline-md text-headline-md uppercase opacity-60">PROTECTION</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12</span>
+</button>
+<button class="group relative flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">build</span>
+<span class="font-headline-md text-headline-md uppercase opacity-60">UTILITY</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">05</span>
+</button>
+<!-- Status Panel -->
+<div class="mt-4 p-4 bg-surface-container-lowest industrial-border relative overflow-hidden">
+<div class="glitch-overlay absolute inset-0"></div>
+<h4 class="font-label-sm text-label-sm text-secondary mb-4 uppercase flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary animate-pulse"></span> SYSTEM_READOUT
+                    </h4>
+<div class="space-y-3">
+<div class="flex justify-between text-[10px] font-label-sm text-on-surface-variant">
+<span>THERMAL_STAB</span>
+<span class="text-secondary">OPTIMAL</span>
+</div>
+<div class="w-full h-1 bg-surface-variant">
+<div class="h-full bg-secondary w-4/5"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label-sm text-on-surface-variant">
+<span>SIGNAL_ENCRYPT</span>
+<span class="text-primary">88%</span>
+</div>
+<div class="w-full h-1 bg-surface-variant">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Items Bento Grid -->
+<div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Item Card 1 -->
+<div class="group bg-surface-container relative flex flex-col industrial-border hover:bg-surface-container-high transition-all">
+<div class="relative h-48 w-full overflow-hidden border-b border-outline-variant">
+<img alt="Weapon" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1" data-alt="A close-up shot of a heavily modified, futuristic assault rifle lying on a workbench in a dark workshop. The weapon is made of matte black metal, covered in scratches, with exposed wires and a glowing green ammunition counter. The lighting is low-key, with orange sparks flying in the background. The mood is gritty, industrial, and high-tech survivalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1Y1mhrfDFhLUjluPJ4DOki8THYcgQmGN66LnWmDh55Yw-pLLQ44XUphz_q4FRAH00xfyb_JPC3yEZUqCzP8E1lmXFYwg-Tn1FdUBePXkWUnkjyWLpNqnuOXcYkvCoMN9J4d6dhYV1DD5vwtAc5mn3XfNgLsWsb5BxccKW3wMabRhvDWxVbjuQSUSMSOjPXQuMyUWXoh9dorLlyg3zH75-1D6FYZMkBhEF9jv7w7_0aaI7Y7Ithw8mX_3riiFzj8poWPpLc_gZoAtG"/>
+<div class="absolute top-2 left-2 px-2 py-0.5 bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase">LEGENDARY</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md uppercase leading-none">MK_IV_RAILGUN</h3>
+<span class="font-label-md text-label-md text-secondary">3,500_S</span>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm mb-4 line-clamp-2">Experimental kinetic accelerator. Ignores Class-III armor plating. High recoil penalty.</p>
+<button class="mt-auto w-full py-2 bg-primary text-on-primary font-headline-md text-headline-md uppercase group-active:scale-95 transition-all">PURCHASE</button>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="group bg-surface-container relative flex flex-col industrial-border hover:bg-surface-container-high transition-all">
+<div class="relative h-48 w-full overflow-hidden border-b border-outline-variant">
+<img alt="Component" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110" data-alt="A macro photograph of advanced electronic components and circuit boards in a state of decay. Rusted copper paths are visible amidst glowing red LEDs and charred transistors. The environment is dark and damp, suggesting a scavenged technological graveyard. The lighting is eerie and cold, highlighting the juxtaposition of high technology and industrial rot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7xnDKn9daFyHEeu4t-0z2IulM6bkl_XbB-94jn79eiH3FGAVgP-LNySJ01T9LovuuEP7gR71YEjvHnynuj3MybM0IFugeGUx7SpYwW9HzPzvEoWzLkDMQyNNDYmyy0GHa5oMN4aSTQ8fnKUD5WMtYtAiiK4CqaJ-D5QdjDRvBpFMoAYB8J_lIsS2JzzOeCZf2NOB5mSJfGPQ9EkStB6E-nIZas98lSWodyyrUlEE4aJ5bqHvQIwSe3V9Zr6LN0Sldo0NOrvXwYzVQ"/>
+<div class="absolute top-2 left-2 px-2 py-0.5 bg-surface-variant text-on-surface-variant font-label-sm text-label-sm uppercase">UNCOMMON</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md uppercase leading-none">VOID_BARREL</h3>
+<span class="font-label-md text-label-md text-secondary">850_S</span>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm mb-4 line-clamp-2">Suppresses 95% of muzzle flash and acoustic signatures. Durability -20%.</p>
+<button class="mt-auto w-full py-2 bg-primary text-on-primary font-headline-md text-headline-md uppercase group-active:scale-95 transition-all">PURCHASE</button>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="group bg-surface-container relative flex flex-col industrial-border hover:bg-surface-container-high transition-all">
+<div class="relative h-48 w-full overflow-hidden border-b border-outline-variant">
+<img alt="Grenade" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-1" data-alt="A row of heavy, industrial-grade explosive canisters lined up in a concrete bunker. The grenades are made of thick, weathered steel with yellow hazard markings and mechanical timers. Smoke drifts across the floor, illuminated by flickering orange emergency lights. The style is raw, cinematic, and threatening, capturing a sense of impending danger." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDl9MowyWVHq1NFeYbNAh7ffxPNTMdVjoLtC-XsFzKa2Q2c9_-64A_j2N_o2u468FJZvcjChscysMRL1XoDxOgZnb2M1vjf5-EFF88fJwDPprMhWvYeHntWzY71NGo1JqQWwgS-eANoyg-oKo1sh_PFxOLoFb0GM6iu7UFKp5LOL_l0hJp05TYUR37qX4CuwlggB8cow52cPcaLTKi9dHIBwqW-s140wHlvYTwoGbR69I7TgxjBPD7OssEmcG16usNDdisB022qZUk"/>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md uppercase leading-none">HE_CORE_V2</h3>
+<span class="font-label-md text-label-md text-secondary">420_S</span>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm mb-4 line-clamp-2">High-explosive core upgrade. Increases blast radius by 2.5 meters. Critical damage.</p>
+<button class="mt-auto w-full py-2 bg-primary text-on-primary font-headline-md text-headline-md uppercase group-active:scale-95 transition-all">PURCHASE</button>
+</div>
+</div>
+<!-- Large Featured Item -->
+<div class="group md:col-span-2 bg-surface-container-lowest relative flex flex-col md:flex-row industrial-border hover:bg-surface-container transition-all">
+<div class="relative md:w-1/2 h-64 md:h-auto overflow-hidden border-b md:border-b-0 md:border-r border-outline-variant">
+<img alt="Exosuit" class="w-full h-full object-cover grayscale transition-transform duration-[2000ms] group-hover:scale-105" data-alt="A full-length view of a rugged, heavy-duty tactical exoskeleton suit standing in a darkened hangar. The suit is constructed from matte gray plates, reinforced with carbon fiber and bolted-on armor. Hydraulic pistons and thick power cables are visible. The atmosphere is filled with dust motes caught in shafts of cold blue light. The aesthetic is industrial brutalism and extreme survival tech." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDArJ4jci1gnoUqxMiW537xB8Ynzm2JCbVzhe0u7I-79xYNQ4w5PbmBGM80HAaY3v2d7coT7CImR8hRinCGALn71wgO9PVEvpIwHI8kp1a4Ffbpi8WKsGSL6PjcXREOg7qe3Y2oDvk_KLJM3iLaLZJUW4MqiVPSdU7Z4fycVLBSEbEll1Xf-ftF0Tk98YYQhw8zCeazV6szjWvd3aVm5A16Fiyvyz81aFte9IXJEiDTYCYnYDXqlqFLMAZHQi8nv1n070cx3Stwd-cU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-0.5 bg-secondary text-on-secondary font-label-md text-label-md uppercase">TOP_TIER_OFFER</span>
+</div>
+</div>
+<div class="p-6 md:w-1/2 flex flex-col justify-center">
+<h3 class="font-display-lg text-[40px] uppercase text-primary leading-none mb-2">TITAN_HULL_X1</h3>
+<div class="flex items-center gap-4 mb-4">
+<span class="font-label-md text-label-md text-secondary">COST: 12,000_S</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">STOCKS: 01</span>
+</div>
+<ul class="space-y-2 mb-6 text-on-surface-variant font-label-sm text-label-sm">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary"></span> +250% ARMOR INTEGRITY</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary"></span> INTEGRATED LIFE SUPPORT</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary"></span> -30% MOVEMENT SPEED</li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary font-headline-md text-headline-md uppercase group-active:scale-95 transition-all shadow-[0_0_20px_rgba(255,180,172,0.2)]">INSPECT_UNIT</button>
+</div>
+</div>
+<!-- Last Item Card -->
+<div class="group bg-surface-container relative flex flex-col industrial-border hover:bg-surface-container-high transition-all">
+<div class="relative h-48 w-full overflow-hidden border-b border-outline-variant">
+<img alt="Scope" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110" data-alt="A detailed view of a high-tech sniper scope with a digital display interface projected on the glass lens. The lens reflects a desolate, misty wasteland. The body of the scope is made of scratched desert-tan metal. The lighting is diffused and foggy, creating a sense of isolation and focus. The aesthetic is military hardware meets near-future digital readout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_4D9lbvks2rhKPATVphC0uNLJymAAvlV9pO1_1Noz-gFT450SiHeoALNOfnCVTrabBNJvPGucH6JqyHdp-zZmr8P7Opv0tvHFafWkpoCOLnbxKWXracq95VZBF9Qg92YThQUdfLs4SKttsSCPbccUJSRDA6CoNgkVxZtVYH9OQuSS-tXprhlHZ2FpSPaYMOkSsE4bF5O9BVrXaR6YmQcY_zmC10cRuPARjM5KScWmMN8L3xnqOGpTXxC7ilxm0zhw4TbHdMYxCQmB"/>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md uppercase leading-none">THERMAL_EYE</h3>
+<span class="font-label-md text-label-md text-secondary">1,200_S</span>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm mb-4 line-clamp-2">Digital optic with thermal overlay. Reveals heat signatures through thin structures.</p>
+<button class="mt-auto w-full py-2 bg-primary text-on-primary font-headline-md text-headline-md uppercase group-active:scale-95 transition-all">PURCHASE</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-end pb-2 px-margin-mobile border-t-2 border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm">
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:opacity-100 transition-transform active:scale-90">
+<span class="material-symbols-outlined">handyman</span>
+<span class="font-label-sm text-label-sm uppercase">MELEE</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:opacity-100 transition-transform active:scale-90">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm uppercase">SIDEARM</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container p-2 ring-1 ring-secondary-fixed shadow-[0_0_10px_rgba(76,227,70,0.3)] transition-transform active:scale-90">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-sm text-label-sm uppercase font-bold">PRIMARY</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:opacity-100 transition-transform active:scale-90">
+<span class="material-symbols-outlined">explosion</span>
+<span class="font-label-sm text-label-sm uppercase">GRENADE</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:opacity-100 transition-transform active:scale-90">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-sm text-label-sm uppercase">MEDKIT</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for glitch effect
+        document.querySelectorAll('.industrial-border').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.filter = 'brightness(1.1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.filter = 'brightness(1)';
+            });
+        });
+
+        // Simulating scrap decrement on purchase
+        const buyButtons = document.querySelectorAll('button:contains("PURCHASE")');
+        // Note: contains is not native, using filter for demonstration if needed, 
+        // but keeping it simple for now.
+    </script>
+</body></html>

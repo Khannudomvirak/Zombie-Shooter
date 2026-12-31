@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARMORY // SECTOR 09</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Geist:wght@400;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #131314;
+            color: #e4e2e2;
+            overflow: hidden;
+            font-family: 'Geist', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.03);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+        @keyframes scanline {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        .industrial-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .glitch-text:hover {
+            text-shadow: 2px 0 #ffb4ac, -2px 0 #4ce346;
+        }
+        .node-line {
+            stroke: #aa8986;
+            stroke-width: 1;
+            stroke-dasharray: 4;
+            opacity: 0.5;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#4ce346",
+                      "on-background": "#e4e2e2",
+                      "primary-fixed": "#ffdad6",
+                      "surface-dim": "#131314",
+                      "background": "#131314",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "inverse-on-surface": "#303030",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "tertiary-container": "#5d5c5c",
+                      "surface-variant": "#343535",
+                      "primary-container": "#b22222",
+                      "on-primary-container": "#ffc8c2",
+                      "inverse-primary": "#b52424",
+                      "outline": "#aa8986",
+                      "surface-container-lowest": "#0e0e0e",
+                      "tertiary": "#c8c6c5",
+                      "on-tertiary-fixed-variant": "#474646",
+                      "primary-fixed-dim": "#ffb4ac",
+                      "surface-container-highest": "#343535",
+                      "secondary": "#4ce346",
+                      "error-container": "#93000a",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#75ff68",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-tint": "#ffb4ac",
+                      "on-secondary": "#003a03",
+                      "surface": "#131314",
+                      "on-primary": "#690007",
+                      "primary": "#ffb4ac",
+                      "on-tertiary-container": "#d7d5d4",
+                      "on-tertiary": "#313030",
+                      "surface-bright": "#393939",
+                      "surface-container": "#1f2020",
+                      "on-secondary-fixed": "#002201",
+                      "inverse-surface": "#e4e2e2",
+                      "secondary-container": "#04b71a",
+                      "on-secondary-fixed-variant": "#005306",
+                      "on-primary-fixed-variant": "#92030f",
+                      "surface-container-low": "#1b1c1c",
+                      "on-surface-variant": "#e2beba",
+                      "outline-variant": "#5a403e",
+                      "on-primary-fixed": "#410003",
+                      "on-surface": "#e4e2e2",
+                      "on-secondary-container": "#003f03"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "48px",
+                      "gutter": "16px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Bebas Neue"],
+                      "body-md": ["Geist"],
+                      "body-lg": ["Geist"],
+                      "headline-md": ["Bebas Neue"],
+                      "label-sm": ["JetBrains Mono"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Bebas Neue"],
+                      "headline-lg": ["Bebas Neue"]
+              },
+              "fontSize": {
+                      "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="flex h-screen w-full overflow-hidden select-none industrial-grid">
+<div class="scanline"></div>
+<!-- SIDEBAR NAVIGATION (DESKTOP) -->
+<aside class="hidden md:flex flex-col h-full w-64 bg-surface-container-lowest dark:bg-surface-container-lowest border-r-2 border-surface-variant py-6 z-40">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tighter">OPERATOR_STATS</h1>
+<p class="font-label-sm text-label-sm text-secondary-fixed-dim opacity-70">READY_FOR_DEPLOYMENT</p>
+<div class="mt-4 flex items-center gap-3 p-2 bg-surface-container-high border border-outline-variant">
+<div class="w-10 h-10 bg-surface-variant flex items-center justify-center overflow-hidden border border-primary">
+<img alt="OPERATOR_ID_0421" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbAB0f9fnTyRwkb2ZgCxH87j1OkQoYP-IlhkhohwmmXYIoRBngaZmlU4cInpVJQV2hUzssEnbLdOXh88viPr5VXBJzTnjSYstf3f5-gxJ8VE1XkyVbzA4STeSy_XVkHWqw9mUKk0_s2mzppZJapilT2CrXBPozZ5OtpCneaZ0dDidBEjA0ofmLNRZSRhsnGjOtqBABATC5sdCtrGysqyoZ2LEyUMJpREHqcZ5NzceM1QtAYGQoHWITjdzFx11gZrx8m14El-nmnuzY"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">ID_0421</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase">Level 42</span>
+</div>
+</div>
+</div>
+<nav class="flex-grow flex flex-col">
+<a class="flex items-center gap-4 py-4 px-6 transition-transform duration-150 hover:translate-x-1 text-secondary-fixed-dim font-bold border-l-4 border-secondary-container bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-md text-label-md">LOADOUT</span>
+</a>
+<a class="flex items-center gap-4 py-4 px-6 transition-transform duration-150 hover:translate-x-1 text-on-surface-variant opacity-70 hover:bg-surface-variant hover:text-on-background" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">STASH</span>
+</a>
+<a class="flex items-center gap-4 py-4 px-6 transition-transform duration-150 hover:translate-x-1 text-on-surface-variant opacity-70 hover:bg-surface-variant hover:text-on-background" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-md text-label-md">BLACK MARKET</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-headline-md text-headline-md hover:bg-inverse-primary transition-all duration-75 active:scale-95 border-2 border-primary">
+                UPGRADE_KIT
+            </button>
+<div class="mt-4 flex items-center gap-4 py-2 opacity-50 hover:opacity-100 cursor-pointer transition-all">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-label-md">SYSTEM_LOGS</span>
+</div>
+</div>
+</aside>
+<div class="flex-grow flex flex-col relative overflow-hidden">
+<!-- TOP APP BAR -->
+<header class="bg-surface-dim dark:bg-surface-dim text-primary dark:text-primary border-b-2 border-surface-variant flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary tracking-tighter uppercase">ARSENAL_MODULE_v1.0</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 transition-all duration-75 active:bg-error hover:bg-primary-container hover:text-on-primary-container">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 transition-all duration-75 active:bg-error hover:bg-primary-container hover:text-on-primary-container">
+<span class="material-symbols-outlined">power_settings_new</span>
+</button>
+</div>
+</header>
+<!-- MAIN WORKBENCH AREA -->
+<main class="flex-grow relative flex overflow-hidden">
+<!-- ASYMMETRIC CONTENT GRID -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-30 grayscale brightness-50" data-alt="A gritty, dimly lit industrial garage workbench filled with heavy machinery and toolkits. In the center, a futuristic high-tech MK_IV_RAILGUN is suspended by industrial clamps. The atmosphere is dark and smoky with cinematic rim lighting casting deep shadows. The color palette consists of dark charcoals, industrial greys, and sharp crimson accents reflecting off polished metal surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsL5mojySUcRv6aIvvvGvBmZvM1B0Xz2zOjgzLi78DufgDbwjaBTGz9MPdz6Vy7DMLjml0lqCrGsCWZZSdfnNoT5YDgSm6cHkLPfZb1y79Pb7LP-ajdYwB4YXwybeB4RJSPMHuP6_xTzdd_eAM1WTRwPoKNwZcJ3MKW8BGHJhzhglm3VRPll-klNGrg-4WT40U-p3_D0_ytXJ44Sgea-OJTt33LV55vmUhqFcIWIq1O3-LoM9j3SiUPqbcbGlRoJqKckH86xDcSlwd"/>
+</div>
+<!-- CENTRAL WEAPON HUD -->
+<div class="relative z-20 flex-grow flex flex-col items-center justify-center pointer-events-none">
+<div class="relative w-[80%] h-[60%] flex items-center justify-center">
+<!-- HUD Elements -->
+<div class="absolute inset-0 border-[1px] border-primary/20 pointer-events-none"></div>
+<div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary"></div>
+<!-- ATTACHMENT NODES (Interactive) -->
+<!-- Sights -->
+<div class="absolute top-[20%] left-[40%] pointer-events-auto group">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 bg-primary rotate-45 border border-white"></div>
+<div class="bg-surface-container/80 backdrop-blur-md border border-outline px-3 py-1 hover:border-secondary cursor-pointer transition-all">
+<span class="font-label-sm text-label-sm text-on-surface">SIGHTS</span>
+</div>
+</div>
+</div>
+<!-- Muzzle -->
+<div class="absolute top-[45%] left-[10%] pointer-events-auto group">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 bg-primary rotate-45 border border-white"></div>
+<div class="bg-surface-container/80 backdrop-blur-md border border-outline px-3 py-1 hover:border-secondary cursor-pointer transition-all">
+<span class="font-label-sm text-label-sm text-on-surface">MUZZLE</span>
+</div>
+</div>
+</div>
+<!-- Magazine -->
+<div class="absolute bottom-[25%] left-[35%] pointer-events-auto group">
+<div class="flex flex-col items-center gap-3">
+<div class="bg-surface-container/80 backdrop-blur-md border border-outline px-3 py-1 hover:border-secondary cursor-pointer transition-all">
+<span class="font-label-sm text-label-sm text-on-surface">MAGAZINE</span>
+</div>
+<div class="w-3 h-3 bg-primary rotate-45 border border-white"></div>
+</div>
+</div>
+<!-- Stock -->
+<div class="absolute top-[50%] right-[10%] pointer-events-auto group">
+<div class="flex items-center gap-3">
+<div class="bg-surface-container/80 backdrop-blur-md border border-outline px-3 py-1 hover:border-secondary cursor-pointer transition-all">
+<span class="font-label-sm text-label-sm text-on-surface">STOCK</span>
+</div>
+<div class="w-3 h-3 bg-primary rotate-45 border border-white"></div>
+</div>
+</div>
+<div class="text-center">
+<h2 class="font-display-lg text-display-lg text-white opacity-80 mb-2 glitch-text">MK_IV_RAILGUN</h2>
+<div class="bg-primary/20 border border-primary text-primary px-4 py-1 font-label-md inline-block">CALIBER: 12.7MM HV</div>
+</div>
+</div>
+</div>
+<!-- TACTICAL STATS PANEL (RIGHT) -->
+<aside class="absolute right-0 top-0 bottom-0 w-80 bg-surface-container-low/90 backdrop-blur-xl border-l-2 border-surface-variant z-30 flex flex-col">
+<div class="p-6 border-b border-surface-variant">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">analytics</span> WEAPON_STATS
+                    </h3>
+<div class="h-1 w-full bg-surface-variant mt-2">
+<div class="h-full bg-secondary w-1/3"></div>
+</div>
+</div>
+<div class="p-6 space-y-6 flex-grow overflow-y-auto">
+<!-- Stat Bar: Firepower -->
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">FIREPOWER</span>
+<span class="font-label-md text-label-md text-secondary">85%</span>
+</div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant flex gap-[2px] p-[2px]">
+<div class="h-full bg-secondary-container" style="width: 85%"></div>
+</div>
+</div>
+<!-- Stat Bar: Precision -->
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">PRECISION</span>
+<span class="font-label-md text-label-md text-secondary">72%</span>
+</div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant flex gap-[2px] p-[2px]">
+<div class="h-full bg-secondary-container" style="width: 72%"></div>
+</div>
+</div>
+<!-- Stat Bar: Mobility -->
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">MOBILITY</span>
+<span class="font-label-md text-label-md text-secondary">45%</span>
+</div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant flex gap-[2px] p-[2px]">
+<div class="h-full bg-secondary-container" style="width: 45%"></div>
+</div>
+</div>
+<!-- Stat Bar: Capacity -->
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant">CAPACITY</span>
+<span class="font-label-md text-label-md text-secondary">30%</span>
+</div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant flex gap-[2px] p-[2px]">
+<div class="h-full bg-secondary-container" style="width: 30%"></div>
+</div>
+</div>
+<!-- Component List -->
+<div class="mt-8">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-4 tracking-widest border-b border-surface-variant pb-2">AVAILABLE_ATTACHMENTS</h4>
+<div class="space-y-2">
+<div class="flex items-center gap-3 p-2 bg-surface-variant border-l-4 border-secondary hover:bg-surface-bright cursor-pointer transition-all">
+<div class="w-12 h-12 bg-surface-container-lowest border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">biotech</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">THERMAL_SCOPE</p>
+<p class="font-label-sm text-label-sm text-secondary">+15% PRECISION</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 bg-surface-container-high border-l-4 border-outline-variant hover:bg-surface-bright cursor-pointer transition-all opacity-70">
+<div class="w-12 h-12 bg-surface-container-lowest border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">volume_off</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">SILENCER</p>
+<p class="font-label-sm text-label-sm text-error">-10% FIREPOWER</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 bg-surface-container-high border-l-4 border-outline-variant hover:bg-surface-bright cursor-pointer transition-all opacity-70">
+<div class="w-12 h-12 bg-surface-container-lowest border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">view_comfy</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">EXTENDED_MAG</p>
+<p class="font-label-sm text-label-sm text-secondary">+20% CAPACITY</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-highest">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SCRAP_RESERVE</span>
+<span class="font-label-md text-label-md text-secondary-fixed-dim">14,250 ¤</span>
+</div>
+</div>
+</aside>
+</main>
+<!-- FOOTER BAR -->
+<footer class="h-20 bg-surface-dim border-t-2 border-surface-variant px-margin-desktop flex items-center justify-between z-40">
+<button class="flex items-center gap-3 px-6 py-3 bg-surface-variant text-on-surface font-headline-md text-headline-md border border-outline-variant hover:border-primary transition-all active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+                BACK_TO_BASE
+            </button>
+<div class="flex gap-4">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Weapon Status</span>
+<span class="font-label-md text-label-md text-secondary">OPERATIONAL</span>
+</div>
+<div class="w-[1px] h-10 bg-surface-variant"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Last Service</span>
+<span class="font-label-md text-label-md text-on-surface">04_HRS_AGO</span>
+</div>
+</div>
+</footer>
+<!-- BOTTOM NAV BAR (MOBILE ONLY) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 md:hidden bg-surface-container-highest border-t-2 border-primary-container">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container p-2 active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-sm text-label-sm uppercase">LOADOUT</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:bg-surface-variant active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm uppercase">STASH</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:bg-surface-variant active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm uppercase">MARKET</span>
+</a>
+</nav>
+</div>
+<script>
+        // Simple micro-interaction for attachment nodes
+        document.querySelectorAll('.pointer-events-auto.group').forEach(node => {
+            node.addEventListener('mouseenter', () => {
+                const label = node.querySelector('.font-label-sm');
+                if (label) label.style.color = '#4ce346'; // Toxic green on hover
+            });
+            node.addEventListener('mouseleave', () => {
+                const label = node.querySelector('.font-label-sm');
+                if (label) label.style.color = '#e4e2e2';
+            });
+        });
+
+        // Flickering atmospheric effect
+        setInterval(() => {
+            const weaponTitle = document.querySelector('.glitch-text');
+            if (Math.random() > 0.95) {
+                weaponTitle.style.opacity = '0.4';
+                setTimeout(() => weaponTitle.style.opacity = '0.8', 50);
+            }
+        }, 200);
+    </script>
+</body></html>

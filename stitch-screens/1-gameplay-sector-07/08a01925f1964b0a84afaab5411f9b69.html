@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SECTOR_09 | OPERATIVE HUD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        @keyframes flicker {
+            0% { opacity: 0.95; }
+            5% { opacity: 0.8; }
+            10% { opacity: 0.95; }
+            70% { opacity: 0.9; }
+            80% { opacity: 1; }
+            100% { opacity: 0.95; }
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0px #ffb4ac); }
+            10% { transform: scale(1.1); filter: drop-shadow(0 0 8px #ffb4ac); }
+            20% { transform: scale(1); filter: drop-shadow(0 0 0px #ffb4ac); }
+            30% { transform: scale(1.1); filter: drop-shadow(0 0 8px #ffb4ac); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 0px #ffb4ac); }
+        }
+        .scanline-effect {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .glitch-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(19, 19, 20, 0.2);
+            z-index: 100;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .glitch-overlay::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: rgba(18, 16, 16, 0.1);
+            opacity: 0;
+            z-index: 2;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+        .blood-splatter {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            background: 
+                radial-gradient(circle at 0% 0%, rgba(147, 0, 10, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(147, 0, 10, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(147, 0, 10, 0.1) 0%, transparent 30%);
+            mix-blend-mode: multiply;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .slanted-edge {
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#75ff68",
+                      "on-secondary": "#003a03",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "surface-container-low": "#1b1c1c",
+                      "surface-container": "#1f2020",
+                      "tertiary": "#c8c6c5",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed-dim": "#ffb4ac",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-container": "#ffc8c2",
+                      "background": "#131314",
+                      "on-surface-variant": "#e2beba",
+                      "tertiary-container": "#5d5c5c",
+                      "on-secondary-fixed": "#002201",
+                      "surface-bright": "#393939",
+                      "surface-tint": "#ffb4ac",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "on-tertiary-fixed-variant": "#474646",
+                      "on-tertiary": "#313030",
+                      "on-surface": "#e4e2e2",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#003f03",
+                      "surface-container-high": "#2a2a2a",
+                      "on-primary-fixed": "#410003",
+                      "surface": "#131314",
+                      "surface-variant": "#343535",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-background": "#e4e2e2",
+                      "surface-container-highest": "#343535",
+                      "inverse-on-surface": "#303030",
+                      "on-tertiary-container": "#d7d5d4",
+                      "primary-fixed": "#ffdad6",
+                      "on-primary-fixed-variant": "#92030f",
+                      "secondary-container": "#04b71a",
+                      "primary-container": "#b22222",
+                      "secondary": "#4ce346",
+                      "surface-dim": "#131314",
+                      "inverse-surface": "#e4e2e2",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "outline-variant": "#5a403e",
+                      "primary": "#ffb4ac",
+                      "inverse-primary": "#b52424",
+                      "secondary-fixed-dim": "#4ce346",
+                      "on-primary": "#690007",
+                      "on-secondary-fixed-variant": "#005306",
+                      "outline": "#aa8986"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "48px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "body-md": ["Geist"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-md": ["Bebas Neue"],
+                      "body-lg": ["Geist"],
+                      "headline-lg-mobile": ["Bebas Neue"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-lg": ["Bebas Neue"],
+                      "display-lg": ["Bebas Neue"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                      "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                      "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden h-screen select-none">
+<!-- Environmental Background Layer (First Person Simulation) -->
+<div class="fixed inset-0 z-0 bg-cover bg-center opacity-40 grayscale" data-alt="A gritty, first-person perspective view of a derelict industrial corridor within an abandoned bunker. The setting is dark and oppressive, illuminated by flickering overhead emergency lights casting long shadows. Industrial pipes and exposed wiring clutter the ceiling, while weathered concrete walls are stained with rust and soot. The atmosphere is thick with atmospheric haze and dust particles, creating a sense of claustrophobia and imminent danger in a high-stakes survival scenario." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJn4lliELUgCDcnicoem_q0khg7-nGI3pFl75yaYO5sTuieCGzGZfD8v1fpBnU7RsP8UYDgQfy8Yl707iXODaTLjxx0aGeHU9n5njkC3l3ZaaX-GOG0-wOw6r9hLA0H8f4FtiA1WBwy8zlz95Po7uOqqwGYUz4MYVyLM074nF5cqHUAC_5iF_pm0zSm5GqQ9_FDdMfc49B_fbcv45pX3CGDvA6o3zS0kvnb7iArl6Z1-GFr8fF8X4ZwZb_7oX7WJxPjaIonADJawO3')">
+</div>
+<!-- Blood Splatter Overlays -->
+<div class="blood-splatter"></div>
+<div class="glitch-overlay"></div>
+<div class="scanline-effect fixed inset-0 z-[101]"></div>
+<!-- UI Overlay Containers -->
+<div class="relative z-10 flex flex-col h-full p-4 lg:p-10 pointer-events-none">
+<!-- Top App Bar: Mission Objectives -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter py-2 bg-surface-container-low/80 backdrop-blur-md border-b-2 border-outline-variant pointer-events-auto">
+<div class="flex items-center gap-4">
+<div class="font-headline-md text-headline-md text-primary tracking-wider">SECTOR_09</div>
+<div class="h-8 w-[2px] bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary">MISSION_OBJECTIVE</span>
+<span class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight">CLEAR SECTOR 7</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<div class="flex flex-col items-end">
+<span class="font-label-md text-label-md text-on-surface-variant">SURVIVAL_TIME</span>
+<span class="font-headline-md text-headline-md text-primary" id="mission-timer">00:42:15</span>
+</div>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-variant transition-colors">radio</button>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-variant transition-colors">settings</button>
+</div>
+</div>
+</header>
+<!-- Main HUD Canvas -->
+<main class="flex-grow grid grid-cols-12 mt-20 mb-24 gap-4">
+<!-- Left Side Panel: Mini-Map & Stats -->
+<aside class="col-span-3 h-full flex flex-col gap-4">
+<!-- Mini-Map Card -->
+<div class="bg-surface-container-highest border-r-2 border-outline-variant p-4 flex flex-col h-fit">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-secondary tracking-widest">MAP_FEED</span>
+<span class="flex items-center text-[10px] text-secondary-fixed animate-pulse">
+<span class="w-2 h-2 rounded-full bg-secondary mr-1"></span> LIVE
+                        </span>
+</div>
+<div class="aspect-square relative overflow-hidden bg-black border-2 border-outline-variant">
+<img class="w-full h-full object-cover opacity-60 mix-blend-screen" data-alt="A top-down architectural wireframe map of a complex underground industrial facility. The map displays glowing green topographical lines, hallway outlines, and room designations against a deep charcoal background. Red icons pulse occasionally to indicate hostile activity, while a bright blue dot indicates the user's current position. The visual style is that of a retro-military digital readout with subtle scanlines and data flickering." data-location="Underground Bunker Complex" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfpt-o37xGMg9OP_n2st4ZZMs3GhVmLRVM-W_lAFfZuHKTwNPtPEAvpFBcWbQHjXnBBiN4R6sf-6zo8jU2eqCUvLuQmHmXv2VIwjPbB6-Uv6gmCpJHq4uc_cuB3Ejh9PwhgO_KXztfi4Hf5WjP40MjgP7gnRcAWE0oxiiD882MbdZP8AkcktzDiQHuru5i7FKZkeIfK8kJ5seAlUuKrsZwGG2BH8MHpcPAtLjz714PJux_4k7C_eVVM8KaLHo5_pL5NffJqq2ca-Jv"/>
+<!-- Map Grid Overlay -->
+<div class="absolute inset-0 grid grid-cols-6 grid-rows-6 opacity-30 pointer-events-none">
+<div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div>
+<div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div>
+<div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div>
+<div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div><div class="border-[0.5px] border-secondary/40"></div>
+</div>
+</div>
+</div>
+<!-- Operative Stats -->
+<div class="bg-surface-container-highest border-r-2 border-outline-variant p-4 flex flex-col gap-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">OPERATIVE_ID</span>
+<span class="font-headline-md text-headline-md text-primary">OPERATIVE_01</span>
+<span class="font-label-sm text-label-sm text-error animate-pulse">STATUS: INFECTED</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-variant p-3 border border-outline-variant">
+<span class="font-label-sm text-label-sm block opacity-70">CONFIRMED_KILLS</span>
+<span class="font-headline-md text-headline-md text-secondary">42</span>
+</div>
+<div class="bg-surface-variant p-3 border border-outline-variant">
+<span class="font-label-sm text-label-sm block opacity-70">ACCURACY</span>
+<span class="font-headline-md text-headline-md text-primary">84%</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Viewport (Empty for 1st person immersion) -->
+<div class="col-span-6 relative flex items-center justify-center">
+<!-- Crosshair -->
+<div class="w-16 h-16 relative">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[2px] h-4 bg-secondary"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[2px] h-4 bg-secondary"></div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-[2px] bg-secondary"></div>
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-[2px] bg-secondary"></div>
+</div>
+</div>
+<!-- Right Side Panel: Notification Feed -->
+<aside class="col-span-3 flex flex-col items-end gap-2 overflow-hidden">
+<div class="font-label-md text-label-md text-primary uppercase border-b border-primary mb-2">Combat_Log</div>
+<div class="flex flex-col gap-2 w-full">
+<div class="bg-surface-container-high/60 p-2 border-l-4 border-secondary-fixed text-right">
+<span class="font-label-sm text-label-sm text-secondary block">00:42:12</span>
+<span class="font-label-md text-label-md">HOSTILE NEUTRALIZED [+50 XP]</span>
+</div>
+<div class="bg-surface-container-high/60 p-2 border-l-4 border-primary text-right">
+<span class="font-label-sm text-label-sm text-primary block">00:41:55</span>
+<span class="font-label-md text-label-md">ARMOR INTEGRITY AT 45%</span>
+</div>
+<div class="bg-surface-container-high/40 p-2 border-l-4 border-outline-variant text-right opacity-50">
+<span class="font-label-sm text-label-sm block">00:41:02</span>
+<span class="font-label-md text-label-md">STASH SECURED: SECTOR 4</span>
+</div>
+</div>
+</aside>
+</main>
+<!-- Bottom Navigation Shell: Weapons & Health -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-between items-end pb-4 px-margin-mobile border-t-2 border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm pointer-events-auto">
+<!-- Health & Vitals Section -->
+<div class="flex flex-col w-1/3 gap-1">
+<div class="flex justify-between items-end">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="animation: heartbeat 1s infinite;">favorite</span>
+<span class="font-headline-md text-headline-md text-primary">VITALS: 82%</span>
+</div>
+<div class="flex items-end gap-1 mb-1">
+<span class="w-[3px] h-4 bg-primary"></span>
+<span class="w-[3px] h-6 bg-primary"></span>
+<span class="w-[3px] h-3 bg-primary"></span>
+<span class="w-[3px] h-5 bg-primary"></span>
+<span class="w-[3px] h-4 bg-primary/40"></span>
+<span class="w-[3px] h-2 bg-primary/20"></span>
+</div>
+</div>
+<!-- Health Bar (Segmented) -->
+<div class="h-4 w-full bg-surface-variant flex gap-[2px]">
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-primary-container"></div>
+<div class="h-full w-4 bg-surface-variant"></div>
+<div class="h-full w-4 bg-surface-variant"></div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-tighter mt-1">Stamina: Normal // Adrenaline: High</div>
+</div>
+<!-- Weapon Selector / Slots -->
+<div class="flex gap-2">
+<!-- Melee -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 bg-surface-container border border-outline-variant w-24 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined mb-1">handyman</span>
+<span class="font-label-sm text-label-sm">MELEE</span>
+</div>
+<!-- Sidearm -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 bg-surface-container border border-outline-variant w-24 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="font-label-sm text-label-sm">SIDEARM</span>
+</div>
+<!-- Primary (ACTIVE) -->
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container p-2 ring-1 ring-secondary-fixed shadow-[0_0_15px_rgba(76,227,70,0.4)] w-28 scale-110 -translate-y-2 border-b-4 border-secondary transition-transform">
+<span class="material-symbols-outlined mb-1 text-2xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm font-bold">PRIMARY</span>
+<div class="mt-1 font-headline-md text-headline-md leading-none">30/90</div>
+</div>
+<!-- Grenade -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 bg-surface-container border border-outline-variant w-24 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined mb-1">explosion</span>
+<span class="font-label-sm text-label-sm">GRENADE</span>
+</div>
+<!-- Medkit -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 bg-surface-container border border-outline-variant w-24 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined mb-1">medical_services</span>
+<span class="font-label-sm text-label-sm">MEDKIT</span>
+</div>
+</div>
+<!-- Right Info Cluster -->
+<div class="flex flex-col items-end gap-1">
+<div class="bg-surface-container-high px-4 py-2 border-r-4 border-secondary-fixed">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase">Fire Mode</span>
+<span class="font-headline-md text-headline-md text-on-surface">AUTO_BURST</span>
+</div>
+<div class="flex gap-2 mt-2">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-fixed/30"></div>
+</div>
+</div>
+</footer>
+</div>
+<!-- Interactive Layer Script -->
+<script>
+        // Mission Timer
+        let seconds = 2535; // 42:15
+        const timerEl = document.getElementById('mission-timer');
+        
+        setInterval(() => {
+            seconds++;
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            timerEl.innerText = `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }, 1000);
+
+        // Simple weapon selection simulation
+        document.querySelectorAll('footer .cursor-pointer').forEach(slot => {
+            slot.addEventListener('click', () => {
+                // Play a generic click sound would go here
+                alert('Weapon selection simulation: ' + slot.querySelector('span:last-child').innerText);
+            });
+        });
+
+        // Add subtle mouse-parallax to background
+        document.addEventListener('mousemove', (e) => {
+            const bg = document.querySelector('div[data-alt]');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            bg.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body></html>

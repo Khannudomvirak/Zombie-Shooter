@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@100..900&amp;family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glitch-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+        .blood-spatter {
+            background-image: radial-gradient(circle at 20% 30%, rgba(178, 34, 34, 0.2) 0%, transparent 20%),
+                              radial-gradient(circle at 80% 70%, rgba(178, 34, 34, 0.15) 0%, transparent 25%);
+        }
+        @keyframes flicker {
+            0% { opacity: 0.9; }
+            5% { opacity: 0.5; }
+            10% { opacity: 0.9; }
+            15% { opacity: 0.8; }
+            20% { opacity: 0.9; }
+            100% { opacity: 1; }
+        }
+        .animate-flicker {
+            animation: flicker 4s infinite;
+        }
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.1;
+            position: absolute;
+            bottom: 100%;
+            animation: scanline 8s linear infinite;
+        }
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100px; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#75ff68",
+                        "on-secondary": "#003a03",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface-container-low": "#1b1c1c",
+                        "surface-container": "#1f2020",
+                        "tertiary": "#c8c6c5",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#ffc8c2",
+                        "background": "#131314",
+                        "on-surface-variant": "#e2beba",
+                        "tertiary-container": "#5d5c5c",
+                        "on-secondary-fixed": "#002201",
+                        "surface-bright": "#393939",
+                        "surface-tint": "#ffb4ac",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "on-tertiary": "#313030",
+                        "on-surface": "#e4e2e2",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#003f03",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed": "#410003",
+                        "surface": "#131314",
+                        "surface-variant": "#343535",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-background": "#e4e2e2",
+                        "surface-container-highest": "#343535",
+                        "inverse-on-surface": "#303030",
+                        "on-tertiary-container": "#d7d5d4",
+                        "primary-fixed": "#ffdad6",
+                        "on-primary-fixed-variant": "#92030f",
+                        "secondary-container": "#04b71a",
+                        "primary-container": "#b22222",
+                        "secondary": "#4ce346",
+                        "surface-dim": "#131314",
+                        "inverse-surface": "#e4e2e2",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "outline-variant": "#5a403e",
+                        "primary": "#ffb4ac",
+                        "inverse-primary": "#b52424",
+                        "secondary-fixed-dim": "#4ce346",
+                        "on-primary": "#690007",
+                        "on-secondary-fixed-variant": "#005306",
+                        "outline": "#aa8986"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "48px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Bebas Neue"],
+                        "body-lg": ["Geist"],
+                        "headline-lg-mobile": ["Bebas Neue"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Bebas Neue"],
+                        "display-lg": ["Bebas Neue"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background overflow-hidden selection:bg-primary-container selection:text-white">
+<!-- Top App Bar (Suppressed on Fail Screen as per "Task-Focused" rule, but following JSON layout style for UI context) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter py-2 bg-surface-container-low dark:bg-surface-container-low border-b-2 border-outline-variant">
+<div class="font-headline-md text-headline-md text-primary tracking-wider">SECTOR_09</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="radio">radio</span>
+<span class="material-symbols-outlined text-primary" data-icon="settings">settings</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative h-screen w-full flex flex-col items-center justify-center bg-background overflow-hidden">
+<!-- Environmental Background Image -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-30 grayscale contrast-125 brightness-50" data-alt="A cinematic, low-angle shot of a derelict, abandoned urban street at night, shrouded in thick fog and industrial decay. The scene is illuminated by the eerie, flickering glow of distant red warning lights and the pale moonlight filtering through cracked concrete ruins. Derelict vehicles and twisted metal rebar create a sense of claustrophobia and danger. The atmosphere is heavy with the feeling of a brutal apocalypse, using a palette of deep charcoals, desaturated grays, and intense blood-red highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBomx7_6AUJ_vndC6TvwyrwD-r6KN4NxbHGvPP5_oebGj0nXlZ5_kP2GSMWpjr8YPP_s0ttT7wzqbj3pgiQIU7dt1VFbW3dW16U_Cp4Xb-ilkaqUoofgTZf-HOYkx48yjhtfln2cPs_PWhhQA_QtYNQ059G0kM_hocEbQ_nHGyvXYQVT7ZuxN3N2rdZoTrMKmunXmkxGEEzCyhljw1mUm23eymdY3pMLGSRsaxXcms-5xG6ki5bRaVV7FWyQUh9ohQAn_M2Q4lvMrR0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background"></div>
+<div class="absolute inset-0 glitch-overlay"></div>
+<div class="absolute inset-0 blood-spatter"></div>
+<div class="scanline"></div>
+</div>
+<!-- Failure Content -->
+<div class="relative z-10 flex flex-col items-center w-full max-w-[1200px] px-margin-mobile md:px-margin-desktop">
+<!-- Main Headline -->
+<div class="flex flex-col items-center mb-12 animate-flicker">
+<span class="font-label-md text-label-md tracking-[0.5em] text-primary mb-2 opacity-70">CRITICAL_ERROR</span>
+<h1 class="font-display-lg text-[100px] md:text-display-lg text-primary-container border-y-4 border-primary-container py-4 px-12 leading-none uppercase italic">MISSION FAILED</h1>
+<p class="font-headline-md text-headline-md text-on-surface mt-6 uppercase tracking-widest">YOU SURVIVED 14 DAYS</p>
+</div>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full mb-12">
+<!-- Stat Card: Zombies -->
+<div class="bg-surface-container-highest/80 backdrop-blur-md border-2 border-outline-variant p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-[80px]" data-icon="skull">skull</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-tighter">Zombies Neutralized</span>
+<span class="font-headline-lg text-headline-lg text-secondary-fixed mt-2">1,248</span>
+</div>
+<div class="h-1 w-full bg-surface-variant mt-4">
+<div class="h-full bg-secondary-fixed w-[75%]"></div>
+</div>
+<!-- Bolts -->
+<div class="absolute top-1 left-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute top-1 right-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute bottom-1 left-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute bottom-1 right-1 w-1 h-1 bg-outline rounded-full"></div>
+</div>
+<!-- Stat Card: Headshots -->
+<div class="bg-surface-container-highest/80 backdrop-blur-md border-2 border-outline-variant p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-[80px]" data-icon="gps_fixed">gps_fixed</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-tighter">Headshot Accuracy</span>
+<span class="font-headline-lg text-headline-lg text-primary mt-2">42%</span>
+</div>
+<div class="h-1 w-full bg-surface-variant mt-4">
+<div class="h-full bg-primary w-[42%]"></div>
+</div>
+<!-- Bolts -->
+<div class="absolute top-1 left-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute top-1 right-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute bottom-1 left-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute bottom-1 right-1 w-1 h-1 bg-outline rounded-full"></div>
+</div>
+<!-- Stat Card: Scrap -->
+<div class="bg-surface-container-highest/80 backdrop-blur-md border-2 border-outline-variant p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-[80px]" data-icon="hardware">hardware</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-tighter">Scrap Earned</span>
+<span class="font-headline-lg text-headline-lg text-tertiary mt-2">14,200</span>
+</div>
+<div class="h-1 w-full bg-surface-variant mt-4">
+<div class="h-full bg-tertiary w-[60%]"></div>
+</div>
+<!-- Bolts -->
+<div class="absolute top-1 left-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute top-1 right-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute bottom-1 left-1 w-1 h-1 bg-outline rounded-full"></div>
+<div class="absolute bottom-1 right-1 w-1 h-1 bg-outline rounded-full"></div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex flex-col md:flex-row gap-6 w-full max-w-2xl">
+<button class="flex-1 bg-primary-container hover:bg-red-800 text-on-surface py-4 px-8 border-2 border-transparent transition-all active:scale-95 group relative">
+<span class="font-headline-md text-headline-md uppercase">Try Again</span>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined group-hover:translate-x-2 transition-transform" data-icon="refresh">refresh</span>
+</button>
+<button class="flex-1 bg-transparent hover:bg-surface-variant text-on-surface py-4 px-8 border-4 border-outline transition-all active:scale-95 group relative">
+<span class="font-headline-md text-headline-md uppercase">Return to Base</span>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined group-hover:-translate-x-2 transition-transform" data-icon="home">home</span>
+</button>
+</div>
+<!-- Kill Log / Micro-content -->
+<div class="mt-16 w-full max-w-4xl border-t border-outline-variant pt-4 opacity-50">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>LOG_SESSION: 404_SURVIVOR_LOST</span>
+<span>TIMESTAMP: 2144.02.14</span>
+<span>COORDS: 40.7128° N, 74.0060° W</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Nav (Suppressed for focused Fail Screen) -->
+<!-- Footer / Bottom Nav (Simulated inventory/quick access style from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end pb-2 px-margin-mobile border-t-2 border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm">
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:bg-surface-variant hover:opacity-100 transition-all cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">MELEE</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:bg-surface-variant hover:opacity-100 transition-all cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="pistol">history</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">SIDEARM</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container p-2 ring-1 ring-secondary-fixed shadow-[0_0_10px_rgba(76,227,70,0.3)] active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">PRIMARY</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:bg-surface-variant hover:opacity-100 transition-all cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="explosion">explosion</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">GRENADE</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 hover:bg-surface-variant hover:opacity-100 transition-all cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label-sm text-label-sm uppercase mt-1">MEDKIT</span>
+</div>
+</nav>
+<script>
+        // Interactive flickering and glitch logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const headline = document.querySelector('h1');
+            
+            setInterval(() => {
+                if(Math.random() > 0.95) {
+                    headline.style.textShadow = `2px 0 red, -2px 0 blue`;
+                    setTimeout(() => {
+                        headline.style.textShadow = 'none';
+                    }, 50);
+                }
+            }, 100);
+
+            // Button SFX placeholder or simple visual feedback
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.classList.add('animate-pulse');
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.classList.remove('animate-pulse');
+                });
+            });
+        });
+    </script>
+</body></html>

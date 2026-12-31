@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DEAD SECTOR - START SCREEN</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes flicker {
+            0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% { opacity: 1; }
+            20%, 21.999%, 63%, 63.999%, 65%, 69.999% { opacity: 0.4; }
+        }
+        .animate-flicker { animation: flicker 3s linear infinite; }
+        
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .scanline-effect::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.1) 51%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .grain {
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+            opacity: 0.05;
+        }
+        .bolt {
+            width: 6px;
+            height: 6px;
+            background: #4A4A4A;
+            border-radius: 1px;
+            box-shadow: inset 1px 1px 1px rgba(0,0,0,0.5);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#75ff68",
+                      "on-secondary": "#003a03",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "surface-container-low": "#1b1c1c",
+                      "surface-container": "#1f2020",
+                      "tertiary": "#c8c6c5",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed-dim": "#ffb4ac",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-container": "#ffc8c2",
+                      "background": "#131314",
+                      "on-surface-variant": "#e2beba",
+                      "tertiary-container": "#5d5c5c",
+                      "on-secondary-fixed": "#002201",
+                      "surface-bright": "#393939",
+                      "surface-tint": "#ffb4ac",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "on-tertiary-fixed-variant": "#474646",
+                      "on-tertiary": "#313030",
+                      "on-surface": "#e4e2e2",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#003f03",
+                      "surface-container-high": "#2a2a2a",
+                      "on-primary-fixed": "#410003",
+                      "surface": "#131314",
+                      "surface-variant": "#343535",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-background": "#e4e2e2",
+                      "surface-container-highest": "#343535",
+                      "inverse-on-surface": "#303030",
+                      "on-tertiary-container": "#d7d5d4",
+                      "primary-fixed": "#ffdad6",
+                      "on-primary-fixed-variant": "#92030f",
+                      "secondary-container": "#04b71a",
+                      "primary-container": "#b22222",
+                      "secondary": "#4ce346",
+                      "surface-dim": "#131314",
+                      "inverse-surface": "#e4e2e2",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "outline-variant": "#5a403e",
+                      "primary": "#ffb4ac",
+                      "inverse-primary": "#b52424",
+                      "secondary-fixed-dim": "#4ce346",
+                      "on-primary": "#690007",
+                      "on-secondary-fixed-variant": "#005306",
+                      "outline": "#aa8986"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "48px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "body-md": ["Geist"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-md": ["Bebas Neue"],
+                      "body-lg": ["Geist"],
+                      "headline-lg-mobile": ["Bebas Neue"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-lg": ["Bebas Neue"],
+                      "display-lg": ["Bebas Neue"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                      "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                      "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden h-screen selection:bg-primary selection:text-on-primary">
+<!-- Background Layer -->
+<div class="fixed inset-0 z-0">
+<div class="absolute inset-0 grain z-10"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-20"></div>
+<img class="w-full h-full object-cover opacity-40 grayscale sepia brightness-50" data-alt="A dark and gritty interior of a derelict underground military bunker with exposed rusty pipes, cracked concrete walls, and flickering industrial lights. The scene is shrouded in shadows with a cinematic atmosphere of decay and high-stakes survival. Low-key lighting highlights the weathered metal textures and a thick, oppressive industrial brutalism aesthetic dominated by deep blacks and muted charcoal tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7HGacArgaJpIJdO-0k_Q8av50BBAKlDAHfE71Gv4uYMrBMyltUjvGfDJp-0GdHcxrk8dQeLfCp4wkVeeFx0qJx9ypcFBbXkNhZ3KTY1vV6bt39zRpKKr8SbxeWa3NjUDtc7SFEC-7Mk4YAExTZr-a2nMHbvXoXu4K1tdDpgMEzdi4JY_jc0jxhVELjxHWU_1F24M0YC64iLykR7i7_fc9If8LPEjyuAESS5rGvp0LoqEFEDFlSY6Kz3l-ueWhRFa_k4qa-PzqdcnH"/>
+</div>
+<!-- UI Overlay Shell -->
+<div class="relative z-30 h-full flex flex-col md:flex-row scanline-effect">
+<!-- Side Navigation (Left Panel) -->
+<nav class="fixed left-0 top-0 h-full flex flex-col z-40 bg-surface-container-highest dark:bg-surface-container-highest border-r-2 border-outline-variant w-64 hidden md:flex">
+<div class="p-gutter pt-12">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tighter">OPERATIVE_01</h1>
+<p class="font-label-md text-label-md text-secondary opacity-80 uppercase tracking-widest mt-2">STATUS: INFECTED</p>
+</div>
+<div class="mt-12 flex-grow">
+<div class="flex flex-col">
+<a class="text-on-surface p-4 hover:bg-surface-variant transition-all duration-100 ease-in-out flex items-center gap-4 group" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="backpack">backpack</span>
+<span class="font-label-md text-label-md">LOADOUT</span>
+</a>
+<a class="text-on-surface p-4 hover:bg-surface-variant transition-all duration-100 ease-in-out flex items-center gap-4 group" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">STASH</span>
+</a>
+<a class="text-on-surface p-4 hover:bg-surface-variant transition-all duration-100 ease-in-out flex items-center gap-4 group" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="military_tech">military_tech</span>
+<span class="font-label-md text-label-md">SKILLS</span>
+</a>
+<a class="text-on-surface p-4 hover:bg-surface-variant transition-all duration-100 ease-in-out flex items-center gap-4 group" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="map">map</span>
+<span class="font-label-md text-label-md">MAP</span>
+</a>
+<div class="mt-8 border-t border-outline-variant mx-4 pt-4">
+<a class="text-on-surface-variant p-4 hover:bg-surface-variant transition-all duration-100 flex items-center gap-4" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">SETTINGS</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Panel Details -->
+<div class="p-gutter border-t border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">BUNKER_TEMP</span>
+<span class="font-label-sm text-label-sm text-secondary">12°C</span>
+</div>
+<div class="w-full h-1 bg-surface-variant overflow-hidden">
+<div class="h-full bg-secondary w-1/3"></div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop md:ml-64 h-full">
+<!-- Branding/Title Section -->
+<header class="text-center mb-16 relative">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-1 bg-primary/20"></div>
+<div class="animate-flicker">
+<h2 class="font-display-lg text-display-lg text-primary uppercase leading-none tracking-tight">DEAD SECTOR</h2>
+<div class="flex items-center justify-center gap-4 mt-2">
+<span class="h-[2px] w-8 bg-outline"></span>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-[0.3em] uppercase">SYSTEM_OVERRIDE_ACTIVE</p>
+<span class="h-[2px] w-8 bg-outline"></span>
+</div>
+</div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-4">
+<div class="bolt"></div>
+<div class="bolt"></div>
+<div class="bolt"></div>
+</div>
+</header>
+<!-- Call to Action Section -->
+<div class="max-w-xl w-full flex flex-col items-center gap-8">
+<!-- START MISSION BUTTON -->
+<button class="group relative w-full py-6 bg-primary-container hover:opacity-90 active:scale-95 transition-all border-b-4 border-r-4 border-black/40 overflow-hidden">
+<div class="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-colors"></div>
+<div class="relative z-10 flex items-center justify-center gap-4">
+<span class="material-symbols-outlined font-bold text-on-primary-container" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-headline-md text-headline-md text-on-primary-container tracking-widest uppercase">START MISSION</span>
+</div>
+<!-- Decorative edges -->
+<div class="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-on-primary-container"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-on-primary-container"></div>
+</button>
+<!-- Sub Options Grid -->
+<div class="grid grid-cols-2 gap-4 w-full">
+<button class="bg-surface-container-high border-2 border-outline-variant p-4 hover:border-primary transition-colors flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-secondary group-hover:animate-pulse" data-icon="meeting_room">meeting_room</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">BARRACKS</span>
+</button>
+<button class="bg-surface-container-high border-2 border-outline-variant p-4 hover:border-primary transition-colors flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-secondary group-hover:rotate-45 transition-transform" data-icon="build">build</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">MODIFICATIONS</span>
+</button>
+</div>
+<!-- Terminal Output Mockup -->
+<div class="w-full bg-black/60 p-4 border border-outline-variant font-label-sm text-label-sm text-on-surface-variant flex flex-col gap-1">
+<p class="text-secondary">&gt; INITIALIZING_SECURE_BOOT...</p>
+<p>&gt; AUTHENTICATION_SUCCESSFUL</p>
+<p>&gt; SECTOR_09_STATUS: HOSTILE_INFESTATION</p>
+<p class="flex items-center gap-2">
+<span class="w-2 h-4 bg-secondary animate-pulse"></span>
+<span>WAITING_FOR_OPERATIVE_COMMAND...</span>
+</p>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Nav Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end pb-2 px-margin-mobile md:hidden border-t-2 border-outline-variant bg-surface-container-lowest/90 backdrop-blur-sm">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+<span class="font-label-sm text-label-sm">MELEE</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="pistol">history</span>
+<span class="font-label-sm text-label-sm">SIDEARM</span>
+</a>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container p-2 ring-1 ring-secondary-fixed shadow-[0_0_10px_rgba(76,227,70,0.3)] active:scale-90 transition-transform -translate-y-2">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-label-sm text-label-sm">PRIMARY</span>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="explosion">explosion</span>
+<span class="font-label-sm text-label-sm">GRENADE</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 opacity-60 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label-sm text-label-sm">MEDKIT</span>
+</a>
+</nav>
+<!-- Top AppBar Shell (Global Identity) -->
+<div class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter py-2 bg-surface-container-low dark:bg-surface-container-low border-b-2 border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary font-bold" data-icon="radio">radio</span>
+<span class="font-headline-md text-headline-md text-primary tracking-wider">SECTOR_09</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-4 items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">REGION: RU_VOLGOGRAD</span>
+<span class="font-label-sm text-label-sm text-error">THREAT_LEVEL: OMEGA</span>
+</div>
+<button class="hover:text-primary transition-colors active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</div>
+<!-- UI Overlay Atmospheric Layer -->
+<div class="fixed inset-0 pointer-events-none z-50 border-[16px] border-black/20 mix-blend-multiply"></div>
+<div class="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+<div class="h-1 w-full bg-primary/10 opacity-20 absolute top-0 left-0 animate-[scanline_8s_linear_infinite]"></div>
+</div>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                // Audio would trigger here if available
+            });
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        // Simulating the terminal text glitch/rewrite periodically
+        const terminalTexts = [
+            "> RE-ROUTING POWER TO SECTOR 09...",
+            "> INFECTED POPULATION: 99.4%",
+            "> SUPPLY DROP INCOMING IN 04:22",
+            "> ATMOSPHERIC TOXICITY: HAZARDOUS",
+            "> SCANNING FOR SURVIVORS... ZERO FOUND."
+        ];
+        
+        let terminalIndex = 0;
+        const terminalDiv = document.querySelector('.terminal-output-container p:nth-child(2)');
+        // In actual implementation, we'd cycle text here
+    </script>
+</body></html>
