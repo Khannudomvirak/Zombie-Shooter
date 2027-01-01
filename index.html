@@ -403,6 +403,37 @@ canvas { display: block; }
 .equip-card .card-meta .star { color: #f2c14e; font-size: 11px; }
 .equip-card.active .card-name { color: #ffe9b0; }
 
+/* ================= SECTOR MAP ================= */
+.map-screen-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; padding: 22px 34px 10px; align-items: start; }
+.map-stage { background: rgba(10,13,14,0.68); border: 1px solid var(--line); padding: 16px; }
+.map-stage-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--green); font-size: 13px; letter-spacing: 1.6px; }
+.map-stage-head .live { font-size: 11px; }
+.map-stage-head .live::before { content: '●'; margin-right: 5px; font-size: 9px; }
+.menu-map-wrap { display: flex; align-items: center; justify-content: center; }
+#menu-map-canvas {
+    display: block; width: min(660px, 100%); height: auto; aspect-ratio: 1 / 1;
+    background: #07130c; border: 1px solid rgba(70,225,74,0.35);
+    box-shadow: 0 0 34px rgba(70,225,74,0.08), inset 0 0 40px rgba(0,0,0,0.6);
+}
+.map-screen-side { display: flex; flex-direction: column; gap: 14px; }
+.map-side-card { background: rgba(18,21,23,0.85); border: 1px solid var(--line); padding: 14px 16px; }
+.map-side-card h3 { font-family: var(--font-head); font-size: 25px; font-weight: 500; letter-spacing: 1.5px; display: flex; align-items: center; gap: 8px; color: #eef1f2; margin-bottom: 12px; }
+.map-side-card h3 .ico { color: var(--green); font-size: 18px; }
+.map-legend { display: flex; flex-direction: column; gap: 9px; font-size: 11px; letter-spacing: 1px; color: #c1c8c9; }
+.map-legend .leg { display: flex; align-items: center; gap: 10px; }
+.map-legend .swatch { width: 14px; height: 14px; flex: 0 0 14px; border: 1px solid rgba(70,225,74,0.6); background: rgba(70,225,74,0.2); }
+.map-legend .swatch.hostile, .map-legend .swatch.toxic, .map-legend .swatch.drop, .map-legend .swatch.player { width: 10px; height: 10px; flex-basis: 10px; margin: 0 2px; border-radius: 50%; }
+.map-legend .swatch.hostile { border-color: #e85a50; background: #e85a50; }
+.map-legend .swatch.toxic { border-color: #9dff4a; background: #9dff4a; }
+.map-legend .swatch.drop { border-color: #e7c84b; background: #e7c84b; }
+.map-legend .swatch.player { border: 0; background: #46e14a; }
+.map-intel { display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 1.1px; }
+.map-intel .row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed rgba(155,165,168,0.16); padding-bottom: 6px; color: #aeb6b8; }
+.map-intel .row:last-child { border-bottom: 0; padding-bottom: 0; }
+.map-intel .row strong { color: var(--green); font-weight: 400; }
+.map-intel .row strong.pink { color: var(--pink); }
+.map-side-note { font-size: 10px; line-height: 1.6; letter-spacing: 0.8px; color: #8d9698; }
+
 /* ================= SETTINGS MODAL ================= */
 #settings-modal {
     position: absolute; inset: 0; z-index: 20; display: none;
@@ -620,6 +651,7 @@ canvas { display: block; }
     .equip-name-row h2 { font-size: 36px; }
     .weapon-tab { font-size: 21px; padding: 13px 16px; }
     .equip-cards { padding: 10px 16px 13px; }
+    .map-screen-layout { grid-template-columns: minmax(0, 1fr) 270px; gap: 18px; padding: 16px 20px; }
     #hud-left { width: 240px; }
     #radar-canvas { width: 214px; height: 214px; }
     #health-bar-container { flex-basis: 250px; padding-left: 16px; padding-right: 16px; }
@@ -655,6 +687,7 @@ canvas { display: block; }
     .equip-weapon-art svg { max-height: 32vh; }
     .equip-panel { border-left: 0; border-top: 1px solid var(--line); }
     .equip-card { flex: 0 0 180px; }
+    .map-screen-layout { grid-template-columns: 1fr; padding: 14px 16px; }
     .go-cards { grid-template-columns: 1fr; width: min(440px, 92vw); }
     .go-actions { flex-direction: column; width: min(440px, 92vw); }
     .screen-header { flex-direction: column; gap: 12px; padding: 16px 20px; }
@@ -709,7 +742,7 @@ window.addEventListener('error', function (e) {
             <button class="side-nav-btn active" data-screen="home" data-short="LOAD"><span class="ico">▤</span><span>LOADOUT</span></button>
             <button class="side-nav-btn" data-screen="market" data-short="STASH"><span class="ico">▣</span><span>STASH</span></button>
             <button class="side-nav-btn" data-screen="armory" data-short="EQUIP"><span class="ico">✦</span><span>EQUIPMENT</span></button>
-            <button class="side-nav-btn" data-screen="home" data-short="MAP"><span class="ico">◈</span><span>MAP</span></button>
+            <button class="side-nav-btn" data-screen="map" data-short="MAP"><span class="ico">◈</span><span>MAP</span></button>
             <button class="side-nav-btn side-settings" id="open-settings" data-short="SET"><span class="ico">⚙</span><span>SETTINGS</span></button>
         </nav>
         <div class="side-footer">
@@ -815,6 +848,50 @@ window.addEventListener('error', function (e) {
                     </aside>
                 </div>
                 <div class="equip-cards" id="armory-weapon-cards"></div>
+            </div>
+        </section>
+
+        <!-- SECTOR MAP -->
+        <section id="screen-map" class="menu-screen">
+            <div class="screen-header">
+                <div>
+                    <h2>SECTOR_MAP</h2>
+                    <div class="subline">TACTICAL_OVERVIEW // SECTOR_09 // RU_VOLGOGRAD</div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-outline" id="map-return-btn">RETURN_TO_BASE</button>
+                </div>
+            </div>
+            <div class="map-screen-layout">
+                <div class="map-stage">
+                    <div class="map-stage-head"><span>■ TACTICAL_MAP_FEED // ARENA_GRID</span><span class="live">LIVE</span></div>
+                    <div class="menu-map-wrap"><canvas id="menu-map-canvas" width="640" height="640"></canvas></div>
+                </div>
+                <aside class="map-screen-side">
+                    <div class="map-side-card">
+                        <h3><span class="ico">◈</span>MAP_LEGEND</h3>
+                        <div class="map-legend">
+                            <div class="leg"><span class="swatch"></span>STRUCTURES // OBSTACLES</div>
+                            <div class="leg"><span class="swatch player"></span>OPERATIVE_POSITION</div>
+                            <div class="leg"><span class="swatch hostile"></span>HOSTILE_CONTACT</div>
+                            <div class="leg"><span class="swatch toxic"></span>TOXIC_HOSTILE</div>
+                            <div class="leg"><span class="swatch drop"></span>SUPPLY_DROP</div>
+                        </div>
+                    </div>
+                    <div class="map-side-card">
+                        <h3><span class="ico">▥</span>SECTOR_INTEL</h3>
+                        <div class="map-intel">
+                            <div class="row"><span>ARENA_BOUNDS</span><strong>90 x 90 M</strong></div>
+                            <div class="row"><span>SECTOR</span><strong>09</strong></div>
+                            <div class="row"><span>THREAT_LEVEL</span><strong class="pink">OMEGA</strong></div>
+                            <div class="row"><span>INFESTATION</span><strong>ACTIVE</strong></div>
+                            <div class="row"><span>STRUCTURES</span><strong id="map-obstacle-count">--</strong></div>
+                        </div>
+                    </div>
+                    <div class="map-side-card">
+                        <div class="map-side-note">&gt; MAP_FEED mirrors the tactical radar shown in the HUD during deployment. Structures, supply drops and hostiles update live while the mission runs.</div>
+                    </div>
+                </aside>
             </div>
         </section>
 
@@ -3574,6 +3651,7 @@ function showScreen(name) {
     document.getElementById('settings-modal').classList.remove('open');
     if (name === 'market') renderMarket();
     if (name === 'armory') renderArmory();
+    if (name === 'map') renderMapScreen();
     updateScrapUI();
 }
 
@@ -3647,6 +3725,7 @@ document.getElementById('market-sell').addEventListener('click', (e) => {
 });
 document.getElementById('market-refresh').addEventListener('click', () => renderMarket());
 document.getElementById('armory-back').addEventListener('click', () => showScreen('home'));
+document.getElementById('map-return-btn').addEventListener('click', () => showScreen('home'));
 document.querySelectorAll('.hud-weapon').forEach(btn => {
     btn.addEventListener('click', () => { if (isLocked && state.gameRunning) switchWeapon(parseInt(btn.dataset.weapon, 10)); });
 });
@@ -5759,18 +5838,18 @@ function updateSurvivalTimer() {
     if (el) el.textContent = formatTime(state.elapsed);
 }
 
-function drawRadar() {
-    const canvas = document.getElementById('radar-canvas');
+function drawMapCanvas(canvas) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
+    const sc = Math.max(1, W / 256);
     const toX = x => ((x + 45) / 90) * W;
     const toY = z => ((z + 45) / 90) * H;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#07130c';
     ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = 'rgba(70,225,74,0.12)';
-    ctx.lineWidth = 1;
+    ctx.lineWidth = sc;
     for (let i = 0; i <= 8; i++) {
         const p = Math.round((i / 8) * W) + 0.5;
         ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, H); ctx.stroke();
@@ -5779,6 +5858,7 @@ function drawRadar() {
     // Obstacles
     ctx.fillStyle = 'rgba(70,225,74,0.16)';
     ctx.strokeStyle = 'rgba(70,225,74,0.35)';
+    ctx.lineWidth = Math.max(1, 0.75 * sc);
     for (const obs of obstacles) {
         if (!obs || !obs.geometry || !obs.geometry.parameters) continue;
         const prm = obs.geometry.parameters;
@@ -5794,7 +5874,7 @@ function drawRadar() {
     for (const p of pickups) {
         ctx.fillStyle = '#e7c84b';
         ctx.beginPath();
-        ctx.arc(toX(p.position.x), toY(p.position.z), 2.6, 0, Math.PI * 2);
+        ctx.arc(toX(p.position.x), toY(p.position.z), 2.6 * sc, 0, Math.PI * 2);
         ctx.fill();
     }
     // Zombies
@@ -5803,24 +5883,36 @@ function drawRadar() {
         const toxic = z.type === 'spitter' || z.type === 'bloater';
         ctx.fillStyle = toxic ? '#9dff4a' : (z.type === 'tank' || z.type === 'fat' ? '#ff5b4d' : '#e85a50');
         ctx.beginPath();
-        ctx.arc(toX(z.group.position.x), toY(z.group.position.z), (z.type === 'tank' || z.type === 'bloater') ? 3.4 : 2.4, 0, Math.PI * 2);
+        ctx.arc(toX(z.group.position.x), toY(z.group.position.z), ((z.type === 'tank' || z.type === 'bloater') ? 3.4 : 2.4) * sc, 0, Math.PI * 2);
         ctx.fill();
     }
     // Player marker + facing
     const px = toX(camera.position.x), py = toY(camera.position.z);
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     ctx.strokeStyle = '#8dff92';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.5 * sc;
     ctx.beginPath();
     ctx.moveTo(px, py);
-    ctx.lineTo(px + fx * 16, py + fz * 16);
+    ctx.lineTo(px + fx * 16 * sc, py + fz * 16 * sc);
     ctx.stroke();
     ctx.fillStyle = '#46e14a';
     ctx.beginPath();
-    ctx.arc(px, py, 4, 0, Math.PI * 2);
+    ctx.arc(px, py, 4 * sc, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = 'rgba(70,225,74,0.6)';
     ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
+}
+
+function drawRadar() {
+    drawMapCanvas(document.getElementById('radar-canvas'));
+}
+
+function renderMapScreen() {
+    const canvas = document.getElementById('menu-map-canvas');
+    if (!canvas) return;
+    const countEl = document.getElementById('map-obstacle-count');
+    if (countEl) countEl.textContent = String(obstacles.length);
+    drawMapCanvas(canvas);
 }
 
 // ---- GAME OVER ----

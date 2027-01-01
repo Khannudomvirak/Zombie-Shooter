@@ -11,8 +11,9 @@ Both files run offline: Three.js is inlined in each HTML file.
 
 ## Desktop UI (`index.html`)
 
-- **Sidebar start screen** with navigation to the **Black Market** and **Equipment**.
+- **Sidebar start screen** with navigation to the **Black Market**, **Equipment**, and a dedicated **Map** screen.
 - **Black Market**: buy permanent upgrades with scrap earned from kills.
+- **Map**: separate tactical overview screen showing the same arena radar as the HUD map feed — structures/obstacles, operative position/facing, hostiles, toxic hostiles, and supply drops — with a legend and sector intel.
 - **Equipment** (the Armory screen): pick a weapon from the left category list or bottom weapon cards, view its large preview and live stat bars (damage, RPM, mobility, accuracy, reload, ammo), select an attachment tile (thermal scope, suppressor, extended mag), then use the green **UPGRADE** button to buy/mount it or **EQUIPPED** to unequip. Stats shown in the menu come from the live weapon values.
 - **Settings**: mouse sensitivity, volume, and field of view.
 - **Tactical HUD**: radar, health, wave counter, weapon slots, ammo, survival timer, damage direction indicator, and hit markers.
