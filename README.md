@@ -83,7 +83,12 @@ Weapon values above are the base values. Market upgrades and Armory attachments 
 
 ## Zombies
 
-Five visual types with varied stats — normal, fat (high HP), tall (ranged), runner (fast), tank (very high HP, slow). Zombies chase the player, deal contact damage, and scale in number each wave. On desktop they also steer around obstacles and flank the player.
+Seven visual types with varied stats — normal, fat (high HP), tall, runner (fast), tank (very high HP, slow), spitter (ranged poison), and bloater (explosive poison). Zombies chase the player, deal contact damage, and scale in number each wave. On desktop they also steer around obstacles and flank the player.
+
+- **Poison Spitter** — keeps its distance and lobs glowing green poison balls. A hit or standing in the green pool applies poison damage-over-time (green screen vignette). If you get too close it swipes like a normal zombie.
+- **Poison Bloater** — a fat, glowing green zombie that rushes in, swells and pulses for about 0.85 seconds when close, then explodes in a toxic cloud. The blast damages and poisons the player with distance falloff, and also hurts nearby zombies. Kill it before it detonates to avoid the explosion.
+
+Both poison zombies appear in the desktop and mobile versions and glow lime on the radar.
 
 ## Supply Drops
 
