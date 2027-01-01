@@ -630,6 +630,16 @@ canvas { display: block; }
     #ammo-display { flex-basis: 115px; }
 }
 
+
+/* Auto-reload indicator */
+#reload-indicator { position: fixed; left: 50%; bottom: 22%; transform: translate(-50%, 10px); z-index: 60; pointer-events: none; opacity: 0; transition: opacity .12s ease, transform .12s ease; text-align: center; font-family: var(--font-head, 'Rajdhani', 'Segoe UI', sans-serif); }
+#reload-indicator.show { opacity: 1; transform: translate(-50%, 0); }
+#reload-indicator .reload-label { color: #ffb347; font-size: 15px; font-weight: 700; letter-spacing: 3px; text-shadow: 0 0 12px rgba(255, 179, 71, .6); margin-bottom: 6px; }
+#reload-indicator .reload-dots { display: inline-block; width: 1.5em; text-align: left; overflow: hidden; vertical-align: bottom; animation: reloadDots 0.9s steps(4, end) infinite; }
+#reload-indicator .reload-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffb347, #ffe08a); }
+@keyframes reloadDots { 0% { width: 0; } 100% { width: 1.5em; } }
+
+#reload-indicator .reload-bar { width: 170px; height: 6px; background: rgba(0, 0, 0, .65); border: 1px solid rgba(255, 179, 71, .55); overflow: hidden; }
 </style>
 </head>
 <body>
@@ -840,6 +850,7 @@ window.addEventListener('error', function (e) {
     </div>
 </div>
 
+<div id="reload-indicator"><div class="reload-label">RELOADING<span class="reload-dots">...</span></div><div class="reload-bar"><div class="reload-fill"></div></div></div>
 <div id="damage-overlay"></div>
 <div id="scope-overlay">
     <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80vmin;height:80vmin;border-radius:50%;border:2px solid rgba(0,0,0,0.9);box-shadow:0 0 0 9999px rgba(0,0,0,0.85);"></div>
@@ -4849,6 +4860,55 @@ function playReloadSound(id) {
     });
 }
 
+
+// ---- AUTO / MANUAL RELOAD FEEDBACK ----
+let reloadSeq = 0;
+let autoReloadTimer = null;
+
+function showReloadIndicator(show, durMs) {
+    let el = document.getElementById('reload-indicator');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'reload-indicator';
+        el.innerHTML = '<div class="reload-label">RELOADING<span class="reload-dots">...</span></div><div class="reload-bar"><div class="reload-fill"></div></div>';
+        if (document.body) document.body.appendChild(el);
+    }
+    const fill = el.querySelector('.reload-fill');
+    if (show) {
+        el.classList.add('show');
+        if (fill) {
+            fill.style.transition = 'none';
+            fill.style.width = '0%';
+            void fill.offsetWidth;
+            fill.style.transition = 'width ' + Math.max(120, durMs || 800) + 'ms linear';
+            fill.style.width = '100%';
+        }
+    } else {
+        el.classList.remove('show');
+        if (fill) {
+            fill.style.transition = 'none';
+            fill.style.width = '0%';
+        }
+    }
+}
+
+// Automatically start reloading shortly after the last round leaves the magazine.
+function scheduleAutoReload() {
+    if (autoReloadTimer) clearTimeout(autoReloadTimer);
+    autoReloadTimer = setTimeout(() => {
+        autoReloadTimer = null;
+        if (!state.gameRunning || state.gameOver || state.isReloading) return;
+        const cw = getW();
+        if (cw.currentAmmo <= 0 && cw.currentReserve > 0) reload();
+    }, 140);
+}
+
+function cancelAutoReload() {
+    if (autoReloadTimer) { clearTimeout(autoReloadTimer); autoReloadTimer = null; }
+    reloadSeq++;
+    showReloadIndicator(false);
+}
+
 function shoot() {
     if (!state.gameRunning || state.gameOver) return;
     if (state.isReloading) return;
@@ -4922,6 +4982,7 @@ function shoot() {
     }
 
     updateHUD();
+    if (w.currentAmmo === 0 && w.currentReserve > 0) scheduleAutoReload();
 }
 
 
@@ -4930,12 +4991,14 @@ function reload() {
     const w = getW();
     if (state.isReloading || w.currentAmmo === w.maxAmmo || w.currentReserve <= 0) return;
     state.isReloading = true;
+    const mySeq = ++reloadSeq;
     const needed = w.maxAmmo - w.currentAmmo;
     const available = Math.min(needed, w.currentReserve);
 
     const model = w.model;
     const slide = model.userData.slide;
     const rt = w.reloadTime;
+    showReloadIndicator(true, rt * 0.75);
     const startPos = model.position.clone();
 
     playReloadSound(w.id);
@@ -4950,18 +5013,21 @@ function reload() {
     }, rt * 0.2);
 
     setTimeout(() => {
+        if (mySeq !== reloadSeq) return;
         if (slide) slide.position.z = w.id === 'shotgun' ? -0.08 : 0.15;
         model.position.set(startPos.x, startPos.y + 0.1, startPos.z);
         model.rotation.set(0, 0, 0.05);
     }, rt * 0.5);
 
     setTimeout(() => {
+        if (mySeq !== reloadSeq) return;
         if (slide) slide.position.z = (w.id === 'shotgun' || w.id === 'pistol') ? 0 : 0.02;
         model.position.copy(startPos);
         model.rotation.set(0, 0, 0);
         w.currentReserve -= available;
         w.currentAmmo += available;
         state.isReloading = false;
+        showReloadIndicator(false);
         updateHUD();
     }, rt * 0.75);
 
@@ -5362,6 +5428,7 @@ function startGame() {
     state.elapsed = 0;
     state.startTime = performance.now();
     state.isReloading = false;
+    cancelAutoReload();
     state.isZoomed = false;
     currentWeapon = 0;
     clearWaveTimers();
