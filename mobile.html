@@ -257,11 +257,19 @@ input[type="range"]::-webkit-slider-thumb {
 #mh-score .mh-sub { font-size: 10px; color: #aaa; font-weight: normal; }
 
 #mh-wave {
-    position: absolute; top: calc(64px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
-    color: #fff; font-size: 14px; font-weight: bold;
+    position: absolute; top: calc(60px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    max-width: 48vw; padding: 3px 12px 4px;
+    background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px; box-sizing: border-box;
+    color: #fff; font-size: 14px; font-weight: bold; line-height: 1.15;
     text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+    text-align: center; white-space: nowrap;
 }
-#mh-wave .mh-sub { font-size: 10px; color: #aaa; font-weight: normal; }
+#mh-wave .mh-sub {
+    font-size: 10px; color: #ffd27a; font-weight: 700; letter-spacing: 0.4px;
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
 
 #weapon-btns {
     position: absolute;
@@ -3228,6 +3236,7 @@ class Zombie {
         state.zombiesAlive--;
         state.kills++;
         state.score += 100;
+        updateHUD();
 
 
 
@@ -3997,7 +4006,8 @@ function updateHUD() {
     document.getElementById('mh-health-text').textContent='HP '+state.health;
     document.getElementById('mh-hbar').style.width=Math.max(0,(state.health/state.maxHealth)*100)+'%';
     document.getElementById('mh-score').innerHTML=state.score+'<div class="mh-sub">KILLS</div>';
-    document.getElementById('mh-wave').innerHTML='Wave '+state.wave+'<div class="mh-sub" id="mh-remaining">'+state.zombiesRemaining+' remaining</div>';
+    const zombiesLeft = state.zombiesAlive + Math.max(0, state.zombiesRemaining);
+    document.getElementById('mh-wave').innerHTML='Wave '+state.wave+'<div class="mh-sub" id="mh-remaining">'+zombiesLeft+' remaining</div>';
     // Ammo bars for each weapon
     weapons.forEach((w,i)=>{
         const pct = w.maxAmmo > 0 ? (w.currentAmmo/w.maxAmmo)*100 : 0;
