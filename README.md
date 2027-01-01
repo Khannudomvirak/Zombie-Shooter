@@ -15,6 +15,7 @@ Both files run offline: Three.js is inlined in each HTML file.
 - **Black Market**: buy permanent upgrades with scrap earned from kills.
 - **Map**: separate tactical overview screen showing the same arena radar as the HUD map feed - structures/obstacles, operative position/facing, hostiles, toxic hostiles, and supply drops - with a legend and sector intel.
 - **Expanded sector**: 15 buildings plus abandoned cars, fallen logs, big rocks, bushes, barriers, crates, trees, and lamps spread across the 90x90m arena; all solid props collide and appear on the Map/radar feed.
+- **Jumping over props**: jumping clears low obstacles - logs, bushes, crates, barriers, and car bodies - when your feet rise above them (sprint for wider props like cars). Buildings, trees, lamps, and big rocks stay solid.
 - **Equipment** (the Armory screen): pick a weapon from the left category list or bottom weapon cards, view its large preview and live stat bars (damage, RPM, mobility, accuracy, reload, ammo), select an attachment tile (thermal scope, suppressor, extended mag), then use the green **UPGRADE** button to buy/mount it or **EQUIPPED** to unequip. Stats shown in the menu come from the live weapon values.
 - **Settings**: mouse sensitivity, volume, and field of view.
 - **Tactical HUD**: radar, health, wave counter, weapon slots, ammo, survival timer, damage direction indicator, and hit markers.

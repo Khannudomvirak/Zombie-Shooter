@@ -4756,7 +4756,7 @@ let joystickActive=false, joystickId=-1, joystickCenter={x:0,y:0}, joystickVec={
 let lookId=-1, lastLook={x:0,y:0};
 let shootId=-1, shooting=false;
 let playerJumpOffset=0, playerJumpVel=0, playerOnGround=true;
-const PLAYER_EYE_HEIGHT=1.7, JUMP_VELOCITY=6.4, JUMP_GRAVITY=19;
+const PLAYER_EYE_HEIGHT=1.7, JUMP_VELOCITY=8.0, JUMP_GRAVITY=19;
 const jArea=document.getElementById('joystick-area');
 const jKnob=document.getElementById('joystick-knob');
 const shootBtn=document.getElementById('shoot-btn');
@@ -4790,9 +4790,37 @@ function updatePlayerJump(delta) {
     if (!playerOnGround) {
         playerJumpVel-=JUMP_GRAVITY*delta;
         playerJumpOffset+=playerJumpVel*delta;
-        if (playerJumpOffset<=0) { playerJumpOffset=0; playerJumpVel=0; playerOnGround=true; }
+        if (playerJumpOffset<=0) {
+            playerJumpOffset=0; playerJumpVel=0; playerOnGround=true;
+            resolvePlayerObstacleOverlap();
+        }
     }
     camera.position.y=PLAYER_EYE_HEIGHT+playerJumpOffset;
+}
+// Push the player out of any low prop they landed on so they never get stuck.
+function resolvePlayerObstacleOverlap() {
+    const playerHalf=0.3;
+    for (let pass=0; pass<3; pass++) {
+        let moved=false;
+        for (const o of obstacles) {
+            if (!o || !o.geometry) continue;
+            const box=new THREE.Box3().setFromObject(o);
+            const px=camera.position.x, pz=camera.position.z;
+            if (px+playerHalf<=box.min.x || px-playerHalf>=box.max.x || pz+playerHalf<=box.min.z || pz-playerHalf>=box.max.z) continue;
+            if (box.max.y<=0 || box.min.y>=1.8) continue;
+            const pushNegX=px+playerHalf-box.min.x+0.02;
+            const pushPosX=box.max.x-(px-playerHalf)+0.02;
+            const pushNegZ=pz+playerHalf-box.min.z+0.02;
+            const pushPosZ=box.max.z-(pz-playerHalf)+0.02;
+            const minPush=Math.min(pushNegX,pushPosX,pushNegZ,pushPosZ);
+            if (minPush===pushNegX) camera.position.x-=pushNegX;
+            else if (minPush===pushPosX) camera.position.x+=pushPosX;
+            else if (minPush===pushNegZ) camera.position.z-=pushNegZ;
+            else camera.position.z+=pushPosZ;
+            moved=true;
+        }
+        if (!moved) break;
+    }
 }
 function isSniperSelected() { const w=getW(); return !!(w && w.id==='sniper'); }
 function updateScopeButton() {
@@ -5035,8 +5063,8 @@ function animate() {
         updatePlayerJump(delta);
         // Movement via joystick or keyboard
         const speed=5*(state.sprinting?2:1);
-        state.direction.z=Number(keys['w']||keys['arrowup'])-Number(keys['s']||keys['arrowdown']);
-        state.direction.x=Number(keys['a']||keys['arrowleft'])-Number(keys['d']||keys['arrowright']);
+        state.direction.z=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0);
+        state.direction.x=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0);
         if (joystickActive) {
             state.direction.z=joystickVec.y;
             state.direction.x=joystickVec.x;
@@ -5045,12 +5073,14 @@ function animate() {
         const moveX=(state.direction.x*Math.cos(yaw)+state.direction.z*Math.sin(yaw))*speed*delta;
         const moveZ=(-state.direction.x*Math.sin(yaw)+state.direction.z*Math.cos(yaw))*speed*delta;
         const newX=camera.position.x+moveX, newZ=camera.position.z+moveZ;
-        // Simple collision with obstacles
+        // Simple collision with obstacles (feet follow jump height so low props can be cleared)
         let blocked=false;
+        const feetY=playerJumpOffset;
         for (const o of obstacles) {
             if (o && o.geometry) {
                 const box=new THREE.Box3().setFromObject(o);
-                const playerBox=new THREE.Box3(new THREE.Vector3(newX-0.3,0,newZ-0.3), new THREE.Vector3(newX+0.3,1.8,newZ+0.3));
+                if (box.max.y <= feetY + 0.02) continue;
+                const playerBox=new THREE.Box3(new THREE.Vector3(newX-0.3,feetY,newZ-0.3), new THREE.Vector3(newX+0.3,feetY+1.8,newZ+0.3));
                 if (box.intersectsBox(playerBox)) { blocked=true; break; }
             }
         }
