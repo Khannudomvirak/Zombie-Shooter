@@ -159,6 +159,55 @@ input[type="range"]::-webkit-slider-thumb {
 #jump-btn svg { width: 28px; height: 28px; display: block; }
 #jump-btn.active { transform: scale(0.92); background: radial-gradient(circle at 40% 35%, rgba(140, 208, 255, 0.9), rgba(40, 110, 200, 0.85)); }
 
+#scope-btn {
+    position: absolute;
+    right: calc(128px + env(safe-area-inset-right, 0px));
+    bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+    width: 64px; height: 44px; border-radius: 12px;
+    display: none; align-items: center; justify-content: center;
+    border: 2px solid rgba(130, 220, 140, 0.7);
+    background: rgba(0, 0, 0, 0.55); color: #b9f5be;
+    pointer-events: auto; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+}
+#scope-btn.visible { display: flex; }
+#scope-btn svg { width: 26px; height: 26px; display: block; }
+#scope-btn.active { background: rgba(70, 225, 74, 0.28); color: #eaffec; border-color: rgba(120, 255, 130, 0.95); box-shadow: 0 0 14px rgba(70, 225, 74, 0.45); }
+#scope-btn:active { transform: scale(0.94); }
+
+#scope-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 18; display: none;
+    overflow: hidden;
+}
+#scope-overlay.show { display: block; }
+#scope-overlay .scope-lens {
+    position: absolute; top: 50%; left: 50%;
+    width: min(84vw, 84vh); height: min(84vw, 84vh);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid rgba(70, 225, 74, 0.8);
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.86), inset 0 0 46px rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
+}
+#scope-overlay .scope-lens::before {
+    content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 100%;
+    background: rgba(70, 225, 74, 0.85); transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 42%, transparent 44%, transparent 56%, #000 58%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 42%, transparent 44%, transparent 56%, #000 58%, #000 92%, transparent 100%);
+}
+#scope-overlay .scope-lens::after {
+    content: ''; position: absolute; top: 50%; left: 0; height: 1px; width: 100%;
+    background: rgba(70, 225, 74, 0.85); transform: translateY(-50%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 42%, transparent 44%, transparent 56%, #000 58%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 42%, transparent 44%, transparent 56%, #000 58%, #000 92%, transparent 100%);
+}
+#scope-overlay .scope-dot {
+    position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; border-radius: 50%;
+    background: rgba(70, 225, 74, 0.95); transform: translate(-50%, -50%);
+    box-shadow: 0 0 6px rgba(70, 225, 74, 0.8);
+}
+
 #mobile-hud {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 15; display: none;
@@ -383,6 +432,12 @@ input[type="range"]::-webkit-slider-thumb {
         bottom: calc(26px + env(safe-area-inset-bottom, 0px));
     }
     #jump-btn svg { width: 24px; height: 24px; }
+    #scope-btn {
+        width: 58px; height: 38px; border-radius: 10px;
+        right: calc(114px + env(safe-area-inset-right, 0px));
+        bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+    #scope-btn svg { width: 22px; height: 22px; }
     #weapon-btns {
         right: calc(12px + env(safe-area-inset-right, 0px));
         bottom: calc(114px + env(safe-area-inset-bottom, 0px));
@@ -499,10 +554,12 @@ window.addEventListener('error', function (e) {
 <div id="reload-indicator"><div class="reload-label">RELOADING<span class="reload-dots">...</span></div><div class="reload-bar"><div class="reload-fill"></div></div></div>
 <div id="wave-announce"></div>
 <div id="damage-overlay"></div>
+<div id="scope-overlay"><div class="scope-lens"></div><div class="scope-dot"></div></div>
 
 <!-- Touch controls -->
 <div id="touch-layer">
     <div id="jump-btn" aria-label="Jump"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l7 7h-4.5v11h-5V10H5l7-7z"/></svg></div>
+    <div id="scope-btn" aria-label="Scope"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></div>
     <div id="settings-btn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.74 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.42.34.61.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.1.47 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></div>
     <div id="joystick-area"><span class="j-arrow up"></span><span class="j-arrow right"></span><span class="j-arrow down"></span><span class="j-arrow left"></span><div id="joystick-knob"></div></div>
     <div id="shoot-btn">FIRE</div>
@@ -560,7 +617,7 @@ const difficultyConfig = {
 const state = {
     health: 100, maxHealth: 100, score: 0, kills: 0, wave: 0,
     zombiesAlive: 0, zombiesRemaining: 0, zombiesKilledThisWave: 0, zombiesPerWave: 3,
-    gameRunning: false, gameOver: false, isReloading: false,
+    gameRunning: false, gameOver: false, isReloading: false, isZoomed: false,
     lastDamageTime: 0, sprinting: false,
     velocity: new THREE.Vector3(), direction: new THREE.Vector3(),
 };
@@ -3861,6 +3918,7 @@ function shoot() {
 function reload() {
     const w=getW();
     if (state.isReloading||w.currentAmmo>=w.maxAmmo||w.currentReserve<=0) return;
+    exitZoom();
     state.isReloading=true;
     const mySeq=++reloadSeq;
     showReloadIndicator(true, w.reloadTime);
@@ -3879,6 +3937,7 @@ function reload() {
 
 function switchWeapon(idx) {
     if (idx===currentWeapon||state.isReloading) return;
+    exitZoom();
     weapons[currentWeapon].model.visible=false;
     currentWeapon=idx;
     weapons[currentWeapon].model.visible=true;
@@ -3931,6 +3990,7 @@ function updateWaveSystem(delta) {
 // ---- HUD ----
 function updateHUD() {
     const w=getW(); const dc=difficultyConfig[difficulty];
+    updateScopeButton();
     document.getElementById('mh-ammo-count').textContent=w.currentAmmo;
     document.getElementById('mh-reserve-ammo').textContent=w.currentReserve;
     document.getElementById('mh-weapon-name').textContent=w.name;
@@ -3949,7 +4009,9 @@ function updateHUD() {
 // ---- GAME FLOW ----
 function startGame() {
     state.gameRunning=true; state.gameOver=false; state.health=state.maxHealth;
-    state.isReloading=false; state.sprinting=false; cancelAutoReload(); resetPlayerJump(); resetTouchControls();
+    state.isReloading=false; state.sprinting=false; state.isZoomed=false;
+    cancelAutoReload(); resetPlayerJump(); resetTouchControls();
+    hideZoomVisuals();
     state.score=0; state.kills=0; state.wave=0; currentWeapon=0;
     state.zombiesAlive=0; state.zombiesRemaining=0; state.zombiesPerWave=0; state.zombiesKilledThisWave=0;
     spawnCount=0; waveSpawnTimer=0; waveDelay=0; waveStarted=false; betweenWaves=0;
@@ -3968,6 +4030,7 @@ function startGame() {
     document.getElementById('mobile-hud').style.display='block';
     document.getElementById('touch-layer').style.display='block';
     document.getElementById('crosshair-mobile').style.display='block';
+    updateScopeButton();
     document.getElementById('game-over').style.display='none';
     document.getElementById('damage-overlay').style.opacity='0';
     document.querySelectorAll('.w-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
@@ -3976,6 +4039,7 @@ function startGame() {
 
 function endGame() {
     state.gameRunning=false; state.gameOver=true;
+    exitZoom();
     document.getElementById('game-over').style.display='flex';
     document.getElementById('final-score').textContent=state.kills;
     document.getElementById('final-wave').textContent=state.wave;
@@ -4031,6 +4095,7 @@ document.querySelectorAll('.diff-btn').forEach(btn => {
         if (!state.gameRunning || state.gameOver) return;
         resumeAfterClose = true;
         state.gameRunning = false;
+        exitZoom();
         resetTouchControls();
         syncFromSettings();
         modal.classList.add('open');
@@ -4106,6 +4171,52 @@ function updatePlayerJump(delta) {
     }
     camera.position.y=PLAYER_EYE_HEIGHT+playerJumpOffset;
 }
+function isSniperSelected() { const w=getW(); return !!(w && w.id==='sniper'); }
+function updateScopeButton() {
+    const btn=document.getElementById('scope-btn');
+    if (!btn) return;
+    const show = isSniperSelected() && state.gameRunning && !state.gameOver;
+    btn.classList.toggle('visible', show);
+    if (!show) btn.classList.remove('active');
+}
+function hideZoomVisuals() {
+    state.isZoomed=false;
+    const overlay=document.getElementById('scope-overlay');
+    if (overlay) overlay.classList.remove('show');
+    const ch=document.getElementById('crosshair-mobile');
+    if (ch) ch.style.display=(state.gameRunning && !state.gameOver) ? 'block' : 'none';
+    weapons.forEach((w,i)=>{ w.model.visible=(i===currentWeapon); });
+    const btn=document.getElementById('scope-btn');
+    if (btn) btn.classList.remove('active');
+}
+function applyZoomVisuals() {
+    const zoomed=!!state.isZoomed;
+    const overlay=document.getElementById('scope-overlay');
+    // Canvas 2D fallback draws its own scope mask; DOM overlay is for the WebGL renderer.
+    const useDom = zoomed && !(renderer && renderer.isSoftwareFallback);
+    if (overlay) overlay.classList.toggle('show', useDom);
+    const ch=document.getElementById('crosshair-mobile');
+    if (ch) ch.style.display=(!zoomed && state.gameRunning && !state.gameOver) ? 'block' : 'none';
+    weapons.forEach((w,i)=>{ w.model.visible=(i===currentWeapon && !zoomed); });
+    const btn=document.getElementById('scope-btn');
+    if (btn) btn.classList.toggle('active', zoomed);
+}
+function setZoom(active) {
+    if (active) {
+        if (!isSniperSelected() || !state.gameRunning || state.gameOver || state.isReloading) return;
+        state.isZoomed=true;
+        if (state.sprinting) {
+            state.sprinting=false;
+            const sp=document.getElementById('sprint-btn');
+            if (sp) sp.classList.remove('active');
+        }
+    } else {
+        state.isZoomed=false;
+    }
+    applyZoomVisuals();
+}
+function toggleZoom() { setZoom(!state.isZoomed); }
+function exitZoom() { if (state.isZoomed) setZoom(false); }
 function pointInEl(x,y,el) { const r=el.getBoundingClientRect(); return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom; }
 function updateJoystick(tx, ty) {
     let dx=tx-joystickCenter.x, dy=ty-joystickCenter.y;
@@ -4191,6 +4302,12 @@ document.querySelectorAll('.w-btn').forEach(btn => {
     btn.addEventListener('touchstart', (e) => { e.stopPropagation(); e.preventDefault(); switchWeapon(parseInt(btn.dataset.w)); }, {passive:false});
 });
 
+const scopeBtn=document.getElementById('scope-btn');
+if (scopeBtn) {
+    scopeBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleZoom(); });
+    scopeBtn.addEventListener('touchstart', (e) => { e.stopPropagation(); e.preventDefault(); toggleZoom(); }, {passive:false});
+    scopeBtn.addEventListener('mousedown', (e) => e.stopPropagation());
+}
 document.getElementById('reload-btn').addEventListener('click', (e) => { e.stopPropagation(); reload(); });
 document.getElementById('reload-btn').addEventListener('touchstart', (e) => { e.stopPropagation(); e.preventDefault(); reload(); }, {passive:false});
 
@@ -4277,7 +4394,7 @@ function drawRadarMobile() {
 // ---- GAME LOOP ----
 const keys={};
 document.addEventListener('keydown', (e) => {
-    if (e.key==='Escape'&&state.gameRunning) { state.gameRunning=false; resetTouchControls(); document.getElementById('blocker').style.display='flex'; }
+    if (e.key==='Escape'&&state.gameRunning) { state.gameRunning=false; exitZoom(); resetTouchControls(); document.getElementById('blocker').style.display='flex'; }
     if ((e.code==='Space'||e.key===' '||e.key==='Spacebar') && !e.repeat) { if (state.gameRunning) e.preventDefault(); tryJump(); }
     keys[e.key.toLowerCase()]=true;
 });
@@ -4336,10 +4453,12 @@ function animate() {
         updateWaveSystem(delta);
         checkPickups(camera.position);
         
-        // Sprint FOV
+        // Sprint FOV / Sniper zoom FOV
         const baseFov=settings.fov;
-        if (state.sprinting&&(state.direction.length()>0)) { camera.fov+=(baseFov+10-camera.fov)*0.05; }
-        else { camera.fov+=(baseFov-camera.fov)*0.05; }
+        const targetFov=state.isZoomed ? Math.max(10, baseFov/4) : baseFov;
+        if (state.isZoomed) { camera.fov=targetFov; }
+        else if (state.sprinting&&(state.direction.length()>0)) { camera.fov+=(targetFov+10-camera.fov)*0.05; }
+        else { camera.fov+=(targetFov-camera.fov)*0.05; }
         camera.updateProjectionMatrix();
     }
     stars.rotation.y+=delta*0.005;

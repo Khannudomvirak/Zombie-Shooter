@@ -50,10 +50,11 @@ The game tries WebGL first. If WebGL is not available, it falls back to a 2D Can
 | FIRE button | Shoot |
 | JUMP button | Jump |
 | 1-4 buttons | Switch weapon |
+| SCOPE button (sniper only) | Toggle 4x scope zoom |
 | RELOAD button | Reload |
 | SPRINT button | Toggle sprint |
 
-`mobile.html` uses an older, simpler UI than `index.html`. It does not have the Black Market, Armory, sniper zoom, headshots, or the advanced zombie steering.
+`mobile.html` uses an older, simpler UI than `index.html`. It does not have the Black Market, Armory, headshots, or the advanced zombie steering.
 
 ## Weapons
 
