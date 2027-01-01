@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <title>Zombie Shooter Mobile</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { overflow: hidden; background: #000; font-family: 'Segoe UI', Arial, sans-serif; user-select: none; -webkit-touch-callout: none; -webkit-user-select: none; touch-action: none; }
-#game-container { width: 100vw; height: 100vh; position: relative; }
+#game-container { width: 100vw; height: 100vh; height: 100dvh; position: relative; overflow: hidden; }
 canvas { display: block; }
 #boot-error {
     display: none; position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
@@ -22,7 +22,11 @@ canvas { display: block; }
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center;
     z-index: 100; flex-direction: column; touch-action: auto;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 10px 0; box-sizing: border-box;
 }
+#blocker > h1 { margin-top: auto; }
+#blocker > .blocker-controls { margin-bottom: auto; }
 #blocker h1 { color: #ff4444; font-size: 42px; margin-bottom: 2px; text-shadow: 0 0 30px rgba(255,0,0,0.4); letter-spacing: 4px; }
 #blocker .sub { color: #777; font-size: 12px; margin-bottom: 14px; letter-spacing: 2px; }
 
@@ -316,6 +320,71 @@ input[type="range"]::-webkit-slider-thumb {
 @keyframes reloadDots { 0% { width: 0; } 100% { width: 1.5em; } }
 
 #reload-indicator .reload-bar { width: 170px; height: 6px; background: rgba(0, 0, 0, .65); border: 1px solid rgba(255, 179, 71, .55); overflow: hidden; }
+
+/* ---- Rotated phone / landscape layout ---- */
+@media (orientation: landscape) and (max-height: 540px) {
+    #blocker { padding: 6px 10px; }
+    #blocker h1 { font-size: 26px; letter-spacing: 3px; margin-bottom: 0; }
+    #blocker .sub { font-size: 10px; margin-bottom: 6px; }
+    #menu-panel { width: 340px; margin-bottom: 6px; }
+    .menu-item { padding: 6px 16px; font-size: 12px; }
+    .menu-sub.open { max-height: 200px; }
+    .menu-sub-inner { padding: 5px 12px 8px; }
+    .blocker-controls { margin-top: 4px; font-size: 9px; line-height: 1.4; }
+    #game-over { padding: 8px; overflow-y: auto; }
+    #game-over h1 { font-size: 32px; margin-bottom: 4px; }
+    #game-over .stats { font-size: 13px; margin-bottom: 2px; }
+    #game-over button { margin-top: 8px; padding: 8px 24px; font-size: 14px; }
+
+    #joystick-area {
+        width: 126px; height: 126px;
+        left: calc(16px + env(safe-area-inset-left, 0px));
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+    #joystick-knob { width: 46px; height: 46px; }
+    #joystick-knob::before { top: 4px; border-left-width: 4px; border-right-width: 4px; border-bottom-width: 5px; }
+    .j-arrow.up { top: 7px; } .j-arrow.down { bottom: 7px; }
+    .j-arrow.left { left: 7px; } .j-arrow.right { right: 7px; }
+    #shoot-btn {
+        width: 82px; height: 82px; font-size: 13px;
+        right: calc(20px + env(safe-area-inset-right, 0px));
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+    #weapon-btns {
+        right: calc(12px + env(safe-area-inset-right, 0px));
+        bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+        gap: 4px;
+    }
+    .w-btn { width: 48px; height: 30px; line-height: 28px; font-size: 11px; }
+    .w-btn-bar { width: 48px; height: 3px; margin-top: -4px; }
+    #reload-btn, #sprint-btn {
+        width: 58px; height: 36px;
+        left: calc(18px + env(safe-area-inset-left, 0px));
+    }
+    #reload-btn { bottom: calc(154px + env(safe-area-inset-bottom, 0px)); }
+    #sprint-btn { bottom: calc(196px + env(safe-area-inset-bottom, 0px)); }
+    #reload-btn svg, #sprint-btn svg { width: 19px; height: 19px; }
+
+    #settings-btn {
+        width: 40px; height: 40px;
+        top: calc(8px + env(safe-area-inset-top, 0px));
+        right: calc(12px + env(safe-area-inset-right, 0px));
+    }
+    #settings-btn svg { width: 21px; height: 21px; }
+    #mh-ammo { top: calc(54px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); }
+    #mh-ammo .mh-count { font-size: 22px; }
+    #mh-ammo .mh-reserve { font-size: 12px; }
+    #mh-score { font-size: 16px; top: calc(8px + env(safe-area-inset-top, 0px)); }
+    #mh-wave { font-size: 12px; top: calc(46px + env(safe-area-inset-top, 0px)); }
+    #mh-health-bg { width: 112px; top: calc(8px + env(safe-area-inset-top, 0px)); }
+    #reload-indicator { bottom: 15%; }
+
+    #mobile-settings .ms-card { padding: 12px 16px; max-height: 92vh; overflow-y: auto; }
+    #mobile-settings h2 { margin-bottom: 8px; font-size: 14px; }
+    #mobile-settings .ms-row { padding: 5px 0; }
+    #mobile-settings .ms-close { height: 38px; margin-top: 8px; }
+}
+
 </style>
 </head>
 <body>
@@ -3961,7 +4030,7 @@ const jArea=document.getElementById('joystick-area');
 const jKnob=document.getElementById('joystick-knob');
 const shootBtn=document.getElementById('shoot-btn');
 const touchLayer=document.getElementById('touch-layer');
-const JOY_MAX=46, JOY_DEAD=0.14;
+let joystickMax=46; const JOY_DEAD=0.14;
 
 function resetJoystick() {
     joystickId=-1; joystickActive=false; joystickVec={x:0,y:0};
@@ -3979,9 +4048,9 @@ function pointInEl(x,y,el) { const r=el.getBoundingClientRect(); return x>=r.lef
 function updateJoystick(tx, ty) {
     let dx=tx-joystickCenter.x, dy=ty-joystickCenter.y;
     const dist=Math.hypot(dx,dy);
-    if (dist>JOY_MAX) { dx*=JOY_MAX/dist; dy*=JOY_MAX/dist; }
+    if (dist>joystickMax) { dx*=joystickMax/dist; dy*=joystickMax/dist; }
     jKnob.style.transform='translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px))';
-    const nx=dx/JOY_MAX, ny=dy/JOY_MAX;
+    const nx=dx/joystickMax, ny=dy/joystickMax;
     const mag=Math.hypot(nx,ny);
     if (mag<JOY_DEAD) { joystickVec={x:0,y:0}; return; }
     // Smoothly ramp from the dead zone to full speed
@@ -4007,6 +4076,7 @@ touchLayer.addEventListener('touchstart', (e) => {
         if ((inPad || inLeftZone) && joystickId===-1) {
             joystickId=t.identifier; joystickActive=true;
             joystickCenter={x:jr.left+jr.width/2, y:jr.top+jr.height/2};
+            joystickMax=Math.max(30, jr.width/2 - jKnob.offsetWidth/2 - 4);
             jArea.classList.add('active');
             updateJoystick(t.clientX,t.clientY);
             continue;
@@ -4150,11 +4220,24 @@ window.onerror = function(msg, url, line) {
 };
 
 animate();
-window.addEventListener('resize', () => {
+function handleViewportResize() {
     const w=window.innerWidth, h=window.innerHeight;
+    if (!w || !h) return;
     camera.aspect=w/h; camera.updateProjectionMatrix();
     renderer.setSize(w,h);
+    if (renderer && renderer.domElement) {
+        renderer.domElement.style.width='100%';
+        renderer.domElement.style.height='100%';
+    }
+}
+window.addEventListener('resize', handleViewportResize);
+window.addEventListener('orientationchange', () => {
+    handleViewportResize();
+    setTimeout(handleViewportResize, 80);
+    setTimeout(handleViewportResize, 250);
+    setTimeout(handleViewportResize, 500);
 });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', handleViewportResize);
 
 // Menu resume check
 console.log('Zombie Shooter Mobile loaded! Tap PLAY to start.');
