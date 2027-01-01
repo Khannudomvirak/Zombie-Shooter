@@ -5349,6 +5349,10 @@ document.addEventListener('mousemove', (e) => {
 const keys = {};
 document.addEventListener('keydown', (e) => {
     keys[e.key.toLowerCase()] = true;
+    if (e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar') {
+        if (state.gameRunning && isLocked) e.preventDefault();
+        if (!e.repeat) tryJump();
+    }
     if (e.key === 'Escape') {
         if (state.gameRunning && isLocked) {
             if (state.isZoomed) toggleZoom();
@@ -5429,6 +5433,8 @@ function startGame() {
     state.startTime = performance.now();
     state.isReloading = false;
     cancelAutoReload();
+    resetPlayerJump();
+    camera.position.y = PLAYER_EYE_HEIGHT;
     state.isZoomed = false;
     currentWeapon = 0;
     clearWaveTimers();
@@ -5513,6 +5519,40 @@ document.getElementById('return-base-btn').addEventListener('click', () => {
     showScreen('home');
 });
 
+// ---- PLAYER JUMP ----
+let playerJumpOffset = 0;
+let playerJumpVel = 0;
+let playerOnGround = true;
+const PLAYER_EYE_HEIGHT = 1.7;
+const JUMP_VELOCITY = 6.4;
+const JUMP_GRAVITY = 19;
+
+function tryJump() {
+    if (!state.gameRunning || state.gameOver || !isLocked) return;
+    if (!playerOnGround) return;
+    playerOnGround = false;
+    playerJumpVel = JUMP_VELOCITY;
+}
+
+function resetPlayerJump() {
+    playerJumpOffset = 0;
+    playerJumpVel = 0;
+    playerOnGround = true;
+}
+
+function updatePlayerJump(delta) {
+    if (!playerOnGround) {
+        playerJumpVel -= JUMP_GRAVITY * delta;
+        playerJumpOffset += playerJumpVel * delta;
+        if (playerJumpOffset <= 0) {
+            playerJumpOffset = 0;
+            playerJumpVel = 0;
+            playerOnGround = true;
+        }
+    }
+    camera.position.y = PLAYER_EYE_HEIGHT + playerJumpOffset;
+}
+
 // ---- GAME LOOP ----
 const clock = new THREE.Clock();
 const moveSpeed = 5;
@@ -5524,6 +5564,8 @@ function animate() {
     const delta = Math.min(clock.getDelta(), 0.05);
     
     if (isLocked && state.gameRunning && !state.gameOver) {
+        // Jump physics + keep player at eye height above the ground
+        updatePlayerJump(delta);
         // Player movement
         const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
         forward.y = 0;

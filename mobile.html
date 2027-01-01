@@ -144,6 +144,21 @@ input[type="range"]::-webkit-slider-thumb {
 }
 #shoot-btn.active { transform: scale(0.94); background: radial-gradient(circle at 40% 35%, rgba(255, 132, 112, 0.88), rgba(230, 46, 40, 0.82)); }
 
+#jump-btn {
+    position: absolute;
+    right: calc(128px + env(safe-area-inset-right, 0px));
+    bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+    width: 66px; height: 66px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, rgba(96, 178, 255, 0.62), rgba(28, 88, 170, 0.6));
+    border: 3px solid rgba(130, 200, 255, 0.85);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(120, 190, 255, 0.28);
+    transition: transform 0.06s ease, background 0.06s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+#jump-btn svg { width: 28px; height: 28px; display: block; }
+#jump-btn.active { transform: scale(0.92); background: radial-gradient(circle at 40% 35%, rgba(140, 208, 255, 0.9), rgba(40, 110, 200, 0.85)); }
+
 #mobile-hud {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 15; display: none;
@@ -350,6 +365,12 @@ input[type="range"]::-webkit-slider-thumb {
         right: calc(20px + env(safe-area-inset-right, 0px));
         bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     }
+    #jump-btn {
+        width: 58px; height: 58px;
+        right: calc(114px + env(safe-area-inset-right, 0px));
+        bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+    }
+    #jump-btn svg { width: 24px; height: 24px; }
     #weapon-btns {
         right: calc(12px + env(safe-area-inset-right, 0px));
         bottom: calc(114px + env(safe-area-inset-bottom, 0px));
@@ -462,6 +483,7 @@ window.addEventListener('error', function (e) {
 
 <!-- Touch controls -->
 <div id="touch-layer">
+    <div id="jump-btn" aria-label="Jump"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l7 7h-4.5v11h-5V10H5l7-7z"/></svg></div>
     <div id="settings-btn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.74 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.42.34.61.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.1.47 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></div>
     <div id="joystick-area"><span class="j-arrow up"></span><span class="j-arrow right"></span><span class="j-arrow down"></span><span class="j-arrow left"></span><div id="joystick-knob"></div></div>
     <div id="shoot-btn">FIRE</div>
@@ -3908,7 +3930,7 @@ function updateHUD() {
 // ---- GAME FLOW ----
 function startGame() {
     state.gameRunning=true; state.gameOver=false; state.health=state.maxHealth;
-    state.isReloading=false; state.sprinting=false; cancelAutoReload(); resetTouchControls();
+    state.isReloading=false; state.sprinting=false; cancelAutoReload(); resetPlayerJump(); resetTouchControls();
     state.score=0; state.kills=0; state.wave=0; currentWeapon=0;
     state.zombiesAlive=0; state.zombiesRemaining=0; state.zombiesPerWave=0; state.zombiesKilledThisWave=0;
     spawnCount=0; waveSpawnTimer=0; waveDelay=0; waveStarted=false; betweenWaves=0;
@@ -4026,9 +4048,12 @@ let yaw=0, pitch=0; const euler=new THREE.Euler(0,0,0,'YXZ');
 let joystickActive=false, joystickId=-1, joystickCenter={x:0,y:0}, joystickVec={x:0,y:0};
 let lookId=-1, lastLook={x:0,y:0};
 let shootId=-1, shooting=false;
+let playerJumpOffset=0, playerJumpVel=0, playerOnGround=true;
+const PLAYER_EYE_HEIGHT=1.7, JUMP_VELOCITY=6.4, JUMP_GRAVITY=19;
 const jArea=document.getElementById('joystick-area');
 const jKnob=document.getElementById('joystick-knob');
 const shootBtn=document.getElementById('shoot-btn');
+const jumpBtn=document.getElementById('jump-btn');
 const touchLayer=document.getElementById('touch-layer');
 let joystickMax=46; const JOY_DEAD=0.14;
 
@@ -4041,8 +4066,26 @@ function resetTouchControls() {
     resetJoystick();
     lookId=-1; shootId=-1; shooting=false;
     shootBtn.classList.remove('active');
+    if (jumpBtn) jumpBtn.classList.remove('active');
     const sp=document.getElementById('sprint-btn');
     if (sp) sp.classList.remove('active');
+}
+function tryJump() {
+    if (!state.gameRunning || state.gameOver) return;
+    if (!playerOnGround) return;
+    playerOnGround=false;
+    playerJumpVel=JUMP_VELOCITY;
+}
+function resetPlayerJump() {
+    playerJumpOffset=0; playerJumpVel=0; playerOnGround=true;
+}
+function updatePlayerJump(delta) {
+    if (!playerOnGround) {
+        playerJumpVel-=JUMP_GRAVITY*delta;
+        playerJumpOffset+=playerJumpVel*delta;
+        if (playerJumpOffset<=0) { playerJumpOffset=0; playerJumpVel=0; playerOnGround=true; }
+    }
+    camera.position.y=PLAYER_EYE_HEIGHT+playerJumpOffset;
 }
 function pointInEl(x,y,el) { const r=el.getBoundingClientRect(); return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom; }
 function updateJoystick(tx, ty) {
@@ -4062,6 +4105,12 @@ touchLayer.addEventListener('touchstart', (e) => {
     if (e.cancelable) e.preventDefault();
     for (let i=0;i<e.changedTouches.length;i++) {
         const t=e.changedTouches[i];
+        // Jump button
+        if (jumpBtn && pointInEl(t.clientX,t.clientY,jumpBtn)) {
+            jumpBtn.classList.add('active');
+            tryJump();
+            continue;
+        }
         // Fire button
         if (pointInEl(t.clientX,t.clientY,shootBtn)) {
             if (shootId===-1) { shootId=t.identifier; shooting=true; shootBtn.classList.add('active'); }
@@ -4106,6 +4155,7 @@ touchLayer.addEventListener('touchmove', (e) => {
 
 function endTouches(e) {
     if (e.cancelable) e.preventDefault();
+    if (jumpBtn) jumpBtn.classList.remove('active');
     for (let i=0;i<e.changedTouches.length;i++) {
         const t=e.changedTouches[i];
         if (t.identifier===joystickId) resetJoystick();
@@ -4143,6 +4193,7 @@ restartBtn.addEventListener('touchend', (e)=>{ e.preventDefault(); startGame(); 
 const keys={};
 document.addEventListener('keydown', (e) => {
     if (e.key==='Escape'&&state.gameRunning) { state.gameRunning=false; resetTouchControls(); document.getElementById('blocker').style.display='flex'; }
+    if ((e.code==='Space'||e.key===' '||e.key==='Spacebar') && !e.repeat) { if (state.gameRunning) e.preventDefault(); tryJump(); }
     keys[e.key.toLowerCase()]=true;
 });
 document.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()]=false; });
@@ -4151,6 +4202,8 @@ function animate() {
     requestAnimationFrame(animate);
     const delta=Math.min(clock.getDelta(),0.05);
     if (state.gameRunning) {
+        // Jump physics + eye height
+        updatePlayerJump(delta);
         // Movement via joystick or keyboard
         const speed=5*(state.sprinting?2:1);
         state.direction.z=Number(keys['w']||keys['arrowup'])-Number(keys['s']||keys['arrowdown']);

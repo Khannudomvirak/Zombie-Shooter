@@ -36,6 +36,7 @@ The game tries WebGL first. If WebGL is not available, it falls back to a 2D Can
 | Left Click | Shoot |
 | Right Click | Toggle sniper 4x zoom |
 | Shift | Sprint |
+| Space | Jump |
 | 1-4 / Scroll | Switch weapon |
 | R | Reload |
 | Escape | Pause |
@@ -47,6 +48,7 @@ The game tries WebGL first. If WebGL is not available, it falls back to a 2D Can
 | Left stick (drag) | Move |
 | Right side (drag) | Look around |
 | FIRE button | Shoot |
+| JUMP button | Jump |
 | 1-4 buttons | Switch weapon |
 | RELOAD button | Reload |
 | SPRINT button | Toggle sprint |
