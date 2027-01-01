@@ -292,91 +292,116 @@ canvas { display: block; }
 .buy-btn:disabled { background: #3c4244; color: #8c9597; cursor: default; filter: none; }
 .buy-btn.owned { background: rgba(70,225,74,0.16); color: var(--green); border: 1px solid var(--green-dim); }
 
-/* ================= ARMORY ================= */
-.armory-layout { display: grid; grid-template-columns: 1fr 360px; flex: 1; min-height: 0; overflow: hidden; }
-.armory-stage {
-    position: relative; min-height: 0; display: flex; flex-direction: column;
+/* ================= EQUIPMENT ================= */
+#screen-armory { padding: 0; overflow: hidden; }
+.equip-shell {
+    display: flex; flex-direction: column; flex: 1; min-height: 0;
     background:
-        radial-gradient(ellipse at 55% 45%, rgba(190, 200, 200, 0.12), transparent 52%),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
-        rgba(12, 15, 16, 0.85);
-    background-size: auto, 64px 64px, 64px 64px, auto;
-    border-right: 1px solid var(--line);
+        radial-gradient(ellipse at 42% 48%, rgba(90, 102, 106, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(16,19,21,0.92), rgba(9,11,12,0.96));
 }
-.armory-stage-top { display: flex; justify-content: space-between; align-items: center; padding: 15px 22px; border-bottom: 1px solid var(--line); color: var(--pink); font-family: var(--font-head); font-size: 25px; letter-spacing: 1.5px; }
-.weapon-tabs { display: flex; gap: 8px; }
-.weapon-tab {
-    background: transparent; border: 1px solid var(--line); color: #aeb6b8; cursor: pointer; pointer-events: auto;
-    padding: 5px 12px; font-size: 12px; letter-spacing: 1px; font-family: var(--font-mono);
+.equip-topbar { display: flex; align-items: center; gap: 20px; padding: 13px 28px; border-bottom: 1px solid var(--line); background: rgba(8,10,11,0.72); }
+.equip-back {
+    background: rgba(30,35,37,0.9); border: 1px solid var(--line-strong); color: #e3e7e8; cursor: pointer; pointer-events: auto;
+    font-family: var(--font-head); font-size: 22px; font-weight: 500; letter-spacing: 2px; padding: 7px 22px;
 }
-.weapon-tab:hover { border-color: var(--line-strong); color: #fff; }
-.weapon-tab.active { border-color: var(--green); color: var(--green); background: rgba(70,225,74,0.08); }
-.armory-showcase {
-    flex: 1; min-height: 330px; position: relative; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; overflow: hidden;
-}
-.weapon-silhouette {
-    width: min(560px, 78%); height: 170px; position: relative; opacity: 0.85;
-    display: flex; align-items: center; justify-content: center;
-    filter: drop-shadow(0 18px 30px rgba(0,0,0,0.65));
-}
-.weapon-silhouette .gun-body {
-    width: 74%; height: 38px; background: linear-gradient(180deg, #4d5558, #1c2022 60%, #111314);
-    border: 1px solid #727b7e; clip-path: polygon(0 34%, 8% 8%, 72% 0, 100% 43%, 98% 73%, 82% 73%, 78% 100%, 62% 100%, 58% 73%, 30% 73%, 27% 100%, 10% 100%, 8% 70%, 0 62%);
-    position: relative;
-}
-.armory-name {
-    font-family: var(--font-head); font-size: clamp(46px, 5.3vw, 82px); font-weight: 500;
-    letter-spacing: 2px; color: #eef1f2; line-height: 1; text-align: center;
-    text-shadow: 0 6px 30px rgba(0,0,0,0.8); margin-top: -8px;
-}
-.armory-code {
-    margin-top: 14px; padding: 6px 18px; border: 1px solid var(--pink-dim);
-    color: var(--pink); font-size: 16px; letter-spacing: 1.4px; background: rgba(45,32,31,0.55);
-}
-.hotspot {
-    position: absolute; font-size: 11px; letter-spacing: 1px; color: #e1e5e6;
-    border: 1px solid var(--line-strong); background: rgba(12,15,16,0.8); padding: 5px 11px;
-}
-.hotspot::before { content: '◆'; color: var(--pink); position: absolute; font-size: 11px; }
-.hotspot.hs-sights { top: 25%; right: 25%; }
-.hotspot.hs-sights::before { left: -18px; top: 3px; }
-.hotspot.hs-muzzle { top: 51%; left: 14%; }
-.hotspot.hs-muzzle::before { right: -17px; top: 3px; }
-.hotspot.hs-mag { bottom: 18%; left: 50%; }
-.hotspot.hs-mag::before { left: -16px; top: 3px; }
-.armory-stage-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--line); }
-.back-btn {
-    background: #2f3436; border: 1px solid var(--line-strong); color: #dde2e3; cursor: pointer; pointer-events: auto;
-    font-family: var(--font-head); font-size: 25px; font-weight: 500; letter-spacing: 2px; padding: 9px 30px;
-}
-.back-btn:hover { background: #3d4446; }
-.weapon-status { text-align: right; font-size: 11px; letter-spacing: 1.2px; color: #aeb5b7; line-height: 1.5; }
-.weapon-status strong { color: var(--green); font-weight: 400; }
+.equip-back:hover { background: #333a3d; border-color: var(--pink-dim); }
+.equip-top-title { font-family: var(--font-head); font-size: 27px; letter-spacing: 2.5px; color: #eef1f2; line-height: 1; }
+.equip-top-title span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--pink-dim); margin-top: 3px; }
+.equip-currency { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 1.4px; color: #aab2b4; }
+.equip-currency strong { font-family: var(--font-head); font-size: 30px; font-weight: 500; letter-spacing: 1.5px; color: var(--green); line-height: 1; }
+.equip-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 168px minmax(0, 1fr) 340px; }
 
-.armory-side { display: flex; flex-direction: column; min-height: 0; background: rgba(15,18,19,0.78); padding: 0 0 14px; overflow-y: auto; }
-.armory-side h3 { font-family: var(--font-head); font-weight: 500; font-size: 29px; letter-spacing: 1.5px; padding: 18px 20px 12px; border-bottom: 1px solid var(--line); display: flex; gap: 9px; align-items: center; }
-.armory-side h3 .ico { color: var(--green); font-size: 20px; }
-.stat-line { padding: 10px 20px 0; }
-.stat-line .row { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 1px; color: #c7cdce; margin-bottom: 6px; }
-.stat-line .row span:last-child { color: var(--green); }
-.stat-detail { font-size: 10px; letter-spacing: 0.8px; color: #8d9698; margin: -3px 0 6px; }
-.attachments-title { margin: 18px 20px 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: 1.5px; color: #bcc3c4; }
-.attachment-btn {
-    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-    border: 0; border-left: 3px solid transparent; background: transparent; color: var(--text);
-    padding: 12px 20px; cursor: pointer; pointer-events: auto;
+.equip-cats { border-right: 1px solid var(--line); padding: 24px 0 18px; display: flex; flex-direction: column; gap: 6px; background: rgba(8,10,11,0.5); overflow-y: auto; }
+#armory-weapon-tabs { display: flex; flex-direction: column; gap: 6px; }
+.equip-cats-title { padding: 0 22px 12px; font-size: 10px; letter-spacing: 1.8px; color: #8d9698; }
+.weapon-tab {
+    position: relative; width: 100%; text-align: left; background: transparent; border: 0; border-left: 3px solid transparent;
+    color: #9ba4a6; cursor: pointer; pointer-events: auto; padding: 14px 20px;
+    font-family: var(--font-head); font-size: 24px; letter-spacing: 1.8px;
+    display: flex; align-items: center; gap: 10px; transition: background 0.15s, color 0.15s;
 }
-.attachment-btn:hover { background: rgba(255,255,255,0.04); }
-.attachment-btn.active { border-left-color: var(--green); background: rgba(255,255,255,0.055); }
-.attachment-btn .aico { width: 38px; height: 38px; flex: 0 0 38px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--pink); font-size: 17px; background: rgba(0,0,0,0.3); }
-.attachment-btn .aname { font-size: 12px; letter-spacing: 1px; color: #e4e8e9; }
-.attachment-btn .aeffect { margin-top: 4px; font-size: 10px; letter-spacing: 0.8px; color: var(--green); }
+.weapon-tab .wico { font-size: 15px; color: var(--pink-dim); width: 18px; text-align: center; }
+.weapon-tab:hover { color: #fff; background: rgba(255,255,255,0.035); }
+.weapon-tab.active { color: #f4f6f6; background: linear-gradient(90deg, rgba(70,225,74,0.16), transparent 80%); border-left-color: var(--green); }
+.weapon-tab.active .wico { color: var(--green); }
+
+.equip-center { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px 26px 12px; position: relative; overflow: hidden; }
+.equip-center::before {
+    content: 'ARSENAL'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%);
+    font-family: var(--font-head); font-size: clamp(120px, 15vw, 220px); font-weight: 700; letter-spacing: 10px;
+    color: rgba(255,255,255,0.028); pointer-events: none; white-space: nowrap;
+}
+.equip-preview { position: relative; flex: 1; min-height: 150px; width: 100%; display: flex; align-items: center; justify-content: center; }
+.equip-glow { position: absolute; width: 70%; height: 70%; border-radius: 50%; background: radial-gradient(circle, rgba(240,170,162,0.14), transparent 68%); filter: blur(6px); pointer-events: none; }
+.equip-weapon-art { position: relative; width: min(620px, 92%); display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 26px 30px rgba(0,0,0,0.72)); }
+.equip-weapon-art svg { width: 100%; height: auto; max-height: 44vh; display: block; }
+.equip-art-code { position: absolute; bottom: 4px; right: 6px; font-size: 11px; letter-spacing: 1.4px; color: var(--pink-dim); border: 1px solid var(--pink-dim); padding: 4px 10px; background: rgba(20,16,16,0.65); }
+
+.equip-attachments { width: 100%; position: relative; }
+.equip-section-label { font-size: 10px; letter-spacing: 2px; color: #8d9698; margin-bottom: 8px; }
+.equip-att-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.attachment-btn {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 13px 8px 10px;
+    background: rgba(23,27,29,0.9); border: 1px solid var(--line); color: #c6cdce; cursor: pointer; pointer-events: auto;
+    transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.attachment-btn:hover { border-color: var(--line-strong); background: rgba(34,40,42,0.95); transform: translateY(-1px); }
+.attachment-btn.selected { box-shadow: inset 0 0 0 1px rgba(240,170,162,0.35); }
+.attachment-btn.equipped { border-color: var(--green); background: rgba(70,225,74,0.09); }
+.attachment-btn .aico { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: rgba(0,0,0,0.32); font-size: 19px; color: var(--pink); }
+.attachment-btn.equipped .aico { color: var(--green); border-color: var(--green-dim); }
+.attachment-btn .aname { font-family: var(--font-head); font-size: 17px; letter-spacing: 1.2px; color: #e9ecec; line-height: 1; white-space: nowrap; }
+.attachment-btn .aeffect { font-size: 9px; letter-spacing: 0.7px; color: var(--green); text-align: center; line-height: 1.3; }
 .attachment-btn .aeffect.negative { color: var(--pink); }
-.attachment-btn .acost { margin-left: auto; color: var(--pink); font-size: 11px; white-space: nowrap; }
-.armory-scare { margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 1.2px; color: #9da5a7; }
-.armory-scare strong { color: var(--green); font-family: var(--font-head); font-size: 25px; letter-spacing: 1px; font-weight: 500; }
+.attachment-btn .acost { position: absolute; top: 5px; right: 6px; font-size: 10px; color: var(--green); }
+.attachment-btn .acost.unequipped { color: #b8bfc0; }
+.attachment-btn .abadge { position: absolute; top: 5px; left: 6px; font-size: 8px; letter-spacing: 0.8px; color: #061006; background: var(--green); padding: 2px 5px; }
+
+.equip-panel { border-left: 1px solid var(--line); background: rgba(11,13,14,0.72); padding: 20px 24px 16px; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.equip-name-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.equip-name-row h2 { font-family: var(--font-head); font-size: 42px; font-weight: 600; letter-spacing: 1.6px; line-height: 0.95; color: #f1f3f3; }
+.equip-rarity { font-size: 10px; letter-spacing: 1.4px; padding: 4px 9px; background: #4a5559; color: #f0f2f2; text-transform: uppercase; }
+.equip-rarity.rare { background: #6e4a8a; }
+.equip-rarity.top { background: var(--green); color: #061006; }
+.equip-sub { display: flex; align-items: center; gap: 12px; margin-top: 7px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 1.3px; color: #98a1a3; }
+.equip-sub .stars { color: #f2c14e; letter-spacing: 1.5px; font-size: 13px; }
+.equip-sub .sep { color: var(--line-strong); }
+.equip-stats { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.stat-line .row { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; letter-spacing: 1.2px; color: #c7cdce; margin-bottom: 4px; }
+.stat-line .row .val { font-family: var(--font-head); font-size: 20px; letter-spacing: 1px; color: #f2f4f4; line-height: 1; }
+.stat-line .meter { height: 4px; background: rgba(255,255,255,0.1); }
+.stat-line .meter span { background: linear-gradient(90deg, var(--green-dim), var(--green)); }
+.stat-line .stat-detail { margin-top: 3px; font-size: 9px; letter-spacing: 0.7px; color: #7e878a; }
+.equip-actions { margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
+.equip-upgrade {
+    border: 0; cursor: pointer; pointer-events: auto; background: var(--green); color: #061006;
+    font-family: var(--font-head); font-size: 25px; font-weight: 700; letter-spacing: 1.6px; padding: 10px 8px; line-height: 1; transition: filter 0.15s;
+}
+.equip-upgrade:hover:not(:disabled) { filter: brightness(1.1); }
+.equip-upgrade:disabled { background: #2b3335; color: #8d9698; cursor: default; }
+.equip-upgrade small { display: block; font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: 0.8px; opacity: 0.8; margin-top: 4px; }
+.equip-equipped {
+    border: 1px solid var(--line-strong); cursor: default; background: rgba(255,255,255,0.03); color: #8d9698;
+    font-family: var(--font-head); font-size: 23px; font-weight: 600; letter-spacing: 1.5px; padding: 10px 6px; line-height: 1;
+}
+.equip-equipped.active { border-color: var(--green); color: var(--green); background: rgba(70,225,74,0.1); cursor: pointer; pointer-events: auto; }
+.equip-equipped.active:hover { background: rgba(70,225,74,0.18); }
+
+.equip-cards { display: flex; gap: 12px; padding: 12px 24px 15px; border-top: 1px solid var(--line); background: rgba(8,10,11,0.72); overflow-x: auto; }
+.equip-card {
+    flex: 1 1 0; min-width: 160px; max-width: 260px; display: flex; align-items: center; gap: 10px; text-align: left;
+    background: rgba(24,28,30,0.92); border: 1px solid var(--line); color: #dfe3e4; cursor: pointer; pointer-events: auto;
+    padding: 8px 12px; transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.equip-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.equip-card.active { border-color: #f2c14e; background: linear-gradient(180deg, rgba(60,52,28,0.55), rgba(26,24,18,0.9)); box-shadow: 0 0 0 1px rgba(242,193,78,0.25), 0 8px 20px rgba(0,0,0,0.45); }
+.equip-card .card-thumb { width: 68px; height: 40px; flex: 0 0 68px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); border: 1px solid var(--line); overflow: hidden; }
+.equip-card .card-thumb svg { width: 92%; height: auto; }
+.equip-card .card-name { display: block; font-family: var(--font-head); font-size: 21px; letter-spacing: 1.2px; line-height: 1; color: #f0f2f2; }
+.equip-card .card-meta { margin-top: 4px; font-size: 9px; letter-spacing: 1px; color: #98a1a3; display: flex; gap: 5px; align-items: center; }
+.equip-card .card-meta .star { color: #f2c14e; font-size: 11px; }
+.equip-card.active .card-name { color: #ffe9b0; }
 
 /* ================= SETTINGS MODAL ================= */
 #settings-modal {
@@ -590,7 +615,11 @@ canvas { display: block; }
     .side-nav-btn { padding-left: 20px; padding-right: 18px; }
     .market-layout { grid-template-columns: 180px 1fr; padding: 16px 20px; }
     .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .armory-layout { grid-template-columns: 1fr 310px; }
+    .equip-body { grid-template-columns: 138px minmax(0, 1fr) 300px; }
+    .equip-panel { padding: 16px 18px 14px; }
+    .equip-name-row h2 { font-size: 36px; }
+    .weapon-tab { font-size: 21px; padding: 13px 16px; }
+    .equip-cards { padding: 10px 16px 13px; }
     #hud-left { width: 240px; }
     #radar-canvas { width: 214px; height: 214px; }
     #health-bar-container { flex-basis: 250px; padding-left: 16px; padding-right: 16px; }
@@ -612,8 +641,20 @@ canvas { display: block; }
     .market-cats { flex-direction: row; flex-wrap: wrap; }
     .cat-btn { flex: 1; min-width: 130px; }
     .system-readout { display: none; }
-    .armory-layout { grid-template-columns: 1fr; overflow: auto; }
-    .armory-side { border-top: 1px solid var(--line); }
+    #screen-armory { overflow: auto; }
+    .equip-shell { overflow: visible; }
+    .equip-topbar { padding: 10px 14px; gap: 12px; flex-wrap: wrap; }
+    .equip-top-title { font-size: 22px; }
+    .equip-body { grid-template-columns: 1fr; }
+    .equip-cats { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; gap: 4px; }
+    #armory-weapon-tabs { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+    .equip-cats-title { display: none; }
+    .weapon-tab { width: auto; border-left: 0; border-bottom: 2px solid transparent; padding: 9px 12px; font-size: 20px; }
+    .weapon-tab.active { border-left-color: transparent; border-bottom-color: var(--green); }
+    .equip-center { min-height: 330px; padding: 14px 16px; }
+    .equip-weapon-art svg { max-height: 32vh; }
+    .equip-panel { border-left: 0; border-top: 1px solid var(--line); }
+    .equip-card { flex: 0 0 180px; }
     .go-cards { grid-template-columns: 1fr; width: min(440px, 92vw); }
     .go-actions { flex-direction: column; width: min(440px, 92vw); }
     .screen-header { flex-direction: column; gap: 12px; padding: 16px 20px; }
@@ -667,7 +708,7 @@ window.addEventListener('error', function (e) {
         <nav id="side-nav">
             <button class="side-nav-btn active" data-screen="home" data-short="LOAD"><span class="ico">▤</span><span>LOADOUT</span></button>
             <button class="side-nav-btn" data-screen="market" data-short="STASH"><span class="ico">▣</span><span>STASH</span></button>
-            <button class="side-nav-btn" data-screen="armory" data-short="SKILL"><span class="ico">✦</span><span>SKILLS</span></button>
+            <button class="side-nav-btn" data-screen="armory" data-short="EQUIP"><span class="ico">✦</span><span>EQUIPMENT</span></button>
             <button class="side-nav-btn" data-screen="home" data-short="MAP"><span class="ico">◈</span><span>MAP</span></button>
             <button class="side-nav-btn side-settings" id="open-settings" data-short="SET"><span class="ico">⚙</span><span>SETTINGS</span></button>
         </nav>
@@ -739,34 +780,41 @@ window.addEventListener('error', function (e) {
             </div>
         </section>
 
-        <!-- ARMORY -->
+        <!-- EQUIPMENT -->
         <section id="screen-armory" class="menu-screen">
-            <div class="armory-layout">
-                <div class="armory-stage">
-                    <div class="armory-stage-top">
-                        <span>ARSENAL_MODULE_V1.0</span>
-                        <div class="weapon-tabs" id="armory-weapon-tabs"></div>
-                    </div>
-                    <div class="armory-showcase">
-                        <div class="weapon-silhouette"><div class="gun-body"></div></div>
-                        <div class="hotspot hs-sights">SIGHTS</div>
-                        <div class="hotspot hs-muzzle">MUZZLE</div>
-                        <div class="hotspot hs-mag">MAGAZINE</div>
-                        <div class="armory-name" id="armory-weapon-name">PISTOL</div>
-                        <div class="armory-code" id="armory-weapon-code">CALIBER: 9MM</div>
-                    </div>
-                    <div class="armory-stage-bottom">
-                        <button class="back-btn" id="armory-back">← BACK_TO_BASE</button>
-                        <div class="weapon-status">WEAPON_STATUS<br><strong id="armory-status">OPERATIONAL</strong> &nbsp;|&nbsp; LAST_SERVICE 04_HRS_AGO</div>
-                    </div>
+            <div class="equip-shell">
+                <div class="equip-topbar">
+                    <button class="equip-back" id="armory-back">← BACK</button>
+                    <div class="equip-top-title">EQUIPMENT<span>ARSENAL_MODULE // LOADOUT_MANAGEMENT</span></div>
+                    <div class="equip-currency">SCRAP_RESERVE <strong id="armory-scrap">500</strong></div>
                 </div>
-                <aside class="armory-side">
-                    <h3><span class="ico">▥</span>WEAPON_STATS</h3>
-                    <div id="armory-stats"></div>
-                    <div class="attachments-title">AVAILABLE_ATTACHMENTS</div>
-                    <div id="armory-attachments"></div>
-                    <div class="armory-scare"><span>SCRAP_RESERVE</span><strong id="armory-scrap">500</strong></div>
-                </aside>
+                <div class="equip-body">
+                    <aside class="equip-cats">
+                        <div class="equip-cats-title">WEAPON_CATEGORY</div>
+                        <div id="armory-weapon-tabs"></div>
+                    </aside>
+                    <div class="equip-center">
+                        <div class="equip-preview">
+                            <div class="equip-glow"></div>
+                            <div class="equip-weapon-art" id="armory-weapon-art"></div>
+                            <div class="equip-art-code" id="armory-weapon-code">CALIBER: 9MM</div>
+                        </div>
+                        <div class="equip-attachments">
+                            <div class="equip-section-label">ATTACHMENTS</div>
+                            <div class="equip-att-grid" id="armory-attachments"></div>
+                        </div>
+                    </div>
+                    <aside class="equip-panel">
+                        <div class="equip-name-row"><h2 id="armory-weapon-name">PISTOL</h2><span class="equip-rarity" id="armory-rarity">COMMON</span></div>
+                        <div class="equip-sub"><span class="stars" id="armory-level">★ LV.3</span><span class="sep">|</span><span id="armory-status">OPERATIONAL</span></div>
+                        <div class="equip-stats" id="armory-stats"></div>
+                        <div class="equip-actions">
+                            <button class="equip-upgrade" id="armory-upgrade">UPGRADE</button>
+                            <button class="equip-equipped" id="armory-equipped">EQUIPPED</button>
+                        </div>
+                    </aside>
+                </div>
+                <div class="equip-cards" id="armory-weapon-cards"></div>
             </div>
         </section>
 
@@ -3236,13 +3284,91 @@ const ATTACHMENTS = {
     extmag: { name: 'EXTENDED_MAG', icon: '▥', effect: '+25% CAPACITY', cost: 500, desc: 'Increases magazine capacity by 25%.' }
 };
 const WEAPON_META = {
-    pistol: { code: 'CALIBER: 9MM' },
-    smg: { code: 'CALIBER: 5.56MM' },
-    shotgun: { code: 'CALIBER: 12 GAUGE' },
-    sniper: { code: 'CALIBER: 12.7MM HV' }
+    pistol: { code: 'CALIBER: 9MM', rarity: 'COMMON', rclass: '', level: 3, icon: '✚' },
+    smg: { code: 'CALIBER: 5.56MM', rarity: 'UNCOMMON', rclass: 'uc', level: 5, icon: '▮' },
+    shotgun: { code: 'CALIBER: 12 GAUGE', rarity: 'RARE', rclass: 'rare', level: 8, icon: '◆' },
+    sniper: { code: 'CALIBER: 12.7MM HV', rarity: 'LEGENDARY', rclass: 'top', level: 12, icon: '✦' }
+};
+const WEAPON_ART = {
+    pistol: `<svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="436,84 482,84 482,100 436,100" fill="#3c4549"/>
+        <rect x="452" y="78" width="14" height="28" fill="#1b2022"/>
+        <polygon points="168,66 392,66 412,80 412,108 180,108 166,94" fill="#3a4347"/>
+        <rect x="176" y="60" width="214" height="8" fill="#566166"/>
+        <rect x="186" y="84" width="188" height="6" fill="#22282b"/>
+        <rect x="198" y="108" width="196" height="16" fill="#262d30"/>
+        <path d="M236 124 L236 150 Q236 166 252 166 L300 166 Q316 166 316 150 L316 124 Z" fill="none" stroke="#2f373a" stroke-width="8"/>
+        <polygon points="196,116 268,116 242,226 166,226" fill="#252b2e"/>
+        <polygon points="204,120 254,120 234,205 184,205" fill="#323a3d"/>
+        <line x1="198" y1="140" x2="252" y2="140" stroke="#15191b" stroke-width="3"/>
+        <line x1="190" y1="166" x2="244" y2="166" stroke="#15191b" stroke-width="3"/>
+        <line x1="184" y1="192" x2="236" y2="192" stroke="#15191b" stroke-width="3"/>
+        <rect x="300" y="70" width="42" height="5" fill="#46e14a" opacity="0.75"/>
+        <circle cx="398" cy="94" r="4" fill="#f0aaa2"/>
+        <polygon points="116,104 166,112 160,134 116,128" fill="#1a1e20"/>
+    </svg>`,
+    smg: `<svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="42,84 132,84 132,122 56,122 42,108" fill="#202629"/>
+        <polygon points="54,92 130,92 130,112 68,112 54,102" fill="#323a3d"/>
+        <rect x="126" y="74" width="236" height="58" rx="4" fill="#3a4347"/>
+        <rect x="136" y="66" width="150" height="9" fill="#566166"/>
+        <rect x="358" y="86" width="122" height="16" fill="#262d30"/>
+        <rect x="430" y="80" width="52" height="28" rx="4" fill="#3c4549"/>
+        <circle cx="448" cy="94" r="4" fill="#131719"/>
+        <circle cx="468" cy="94" r="4" fill="#131719"/>
+        <rect x="352" y="108" width="78" height="10" fill="#202629"/>
+        <polygon points="258,130 300,130 282,224 240,224" fill="#252b2e"/>
+        <polygon points="266,136 290,136 276,214 252,214" fill="#343c3f"/>
+        <polygon points="176,132 220,132 208,204 162,204" fill="#202629"/>
+        <path d="M222 130 L222 154 Q222 168 236 168 L262 168 Q276 168 276 154 L276 130" fill="none" stroke="#2f373a" stroke-width="7"/>
+        <rect x="146" y="86" width="54" height="5" fill="#46e14a" opacity="0.75"/>
+        <rect x="396" y="64" width="30" height="14" rx="2" fill="#202629"/>
+    </svg>`,
+    shotgun: `<svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="34,78 150,78 150,124 70,124 34,104" fill="#252b2e"/>
+        <polygon points="48,86 138,86 138,112 76,112 48,98" fill="#333b3e"/>
+        <rect x="146" y="70" width="126" height="54" rx="4" fill="#3a4347"/>
+        <rect x="272" y="86" width="242" height="14" fill="#2f373a"/>
+        <rect x="272" y="102" width="206" height="12" fill="#252b2e"/>
+        <rect x="476" y="83" width="26" height="20" fill="#3c4549"/>
+        <rect x="338" y="98" width="94" height="30" rx="5" fill="#2a3134"/>
+        <line x1="350" y1="106" x2="420" y2="106" stroke="#15191b" stroke-width="4"/>
+        <line x1="350" y1="118" x2="420" y2="118" stroke="#15191b" stroke-width="4"/>
+        <path d="M190 124 L190 142 Q190 154 204 154 L232 154 Q246 154 246 142 L246 124" fill="none" stroke="#2f373a" stroke-width="7"/>
+        <polygon points="152,124 196,124 182,192 138,192" fill="#252b2e"/>
+        <rect x="158" y="78" width="64" height="5" fill="#46e14a" opacity="0.75"/>
+        <circle cx="300" cy="93" r="3" fill="#f0aaa2"/>
+    </svg>`,
+    sniper: `<svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="28,80 140,80 140,126 64,126 28,108" fill="#252b2e"/>
+        <polygon points="42,88 132,88 132,116 72,116 42,102" fill="#323a3d"/>
+        <rect x="60" y="72" width="76" height="10" rx="4" fill="#202629"/>
+        <rect x="136" y="72" width="204" height="54" rx="4" fill="#3a4347"/>
+        <rect x="338" y="88" width="174" height="12" fill="#2b3235"/>
+        <rect x="452" y="82" width="66" height="24" rx="4" fill="#3c4549"/>
+        <rect x="506" y="86" width="30" height="16" fill="#202629"/>
+        <rect x="516" y="80" width="5" height="28" fill="#131719"/>
+        <rect x="526" y="80" width="5" height="28" fill="#131719"/>
+        <rect x="214" y="36" width="174" height="24" rx="10" fill="#202629"/>
+        <rect x="196" y="30" width="26" height="36" rx="6" fill="#2f373a"/>
+        <rect x="380" y="30" width="26" height="36" rx="6" fill="#2f373a"/>
+        <circle cx="410" cy="48" r="11" fill="#141a1c" stroke="#566166" stroke-width="3"/>
+        <rect x="268" y="60" width="14" height="14" fill="#252b2e"/>
+        <rect x="326" y="60" width="14" height="14" fill="#252b2e"/>
+        <rect x="280" y="42" width="12" height="6" fill="#f0aaa2"/>
+        <polygon points="154,126 192,126 184,184 146,184" fill="#202629"/>
+        <path d="M198 126 L198 146 Q198 160 214 160 L246 160 Q262 160 262 146 L262 126" fill="none" stroke="#2f373a" stroke-width="7"/>
+        <rect x="262" y="126" width="48" height="46" rx="3" fill="#252b2e"/>
+        <rect x="268" y="134" width="36" height="5" fill="#3c4549"/>
+        <rect x="278" y="126" width="16" height="46" fill="#46e14a" opacity="0.2"/>
+        <line x1="176" y1="170" x2="150" y2="222" stroke="#3c4549" stroke-width="6"/>
+        <line x1="182" y1="170" x2="206" y2="222" stroke="#3c4549" stroke-width="6"/>
+        <rect x="148" y="80" width="62" height="5" fill="#46e14a" opacity="0.75"/>
+    </svg>`
 };
 let marketCategory = 'firepower';
 let armoryWeaponId = 'pistol';
+let armorySelectedAtt = 'scope';
 
 function applyLoadoutStats() {
     weapons.forEach(w => {
@@ -3313,56 +3439,119 @@ function renderArmory() {
     if (!tabs) return;
     const w = weapons.find(x => x.id === armoryWeaponId) || weapons[0];
     armoryWeaponId = w.id;
-    tabs.innerHTML = weapons.map(x => `<button class="weapon-tab ${x.id === w.id ? 'active' : ''}" data-armory-weapon="${x.id}">${x.name}</button>`).join('');
-    tabs.querySelectorAll('[data-armory-weapon]').forEach(btn => btn.addEventListener('click', () => {
-        armoryWeaponId = btn.dataset.armoryWeapon;
-        renderArmory();
-    }));
+    const meta = WEAPON_META[w.id] || {};
+    const clampPct = (v) => Math.max(5, Math.min(100, Math.round(v)));
+    const selectWeapon = (id) => { armoryWeaponId = id; renderArmory(); };
+
+    tabs.innerHTML = weapons.map(x => {
+        const xm = WEAPON_META[x.id] || {};
+        return `<button class="weapon-tab ${x.id === w.id ? 'active' : ''}" data-armory-weapon="${x.id}"><span class="wico">${xm.icon || '◆'}</span><span>${x.name}</span></button>`;
+    }).join('');
+    tabs.querySelectorAll('[data-armory-weapon]').forEach(btn => btn.addEventListener('click', () => selectWeapon(btn.dataset.armoryWeapon)));
+
+    const artEl = document.getElementById('armory-weapon-art');
+    if (artEl) artEl.innerHTML = WEAPON_ART[w.id] || '';
     const nameEl = document.getElementById('armory-weapon-name');
     const codeEl = document.getElementById('armory-weapon-code');
+    const rarityEl = document.getElementById('armory-rarity');
+    const levelEl = document.getElementById('armory-level');
+    const statusEl = document.getElementById('armory-status');
     if (nameEl) nameEl.textContent = w.name;
-    if (codeEl) codeEl.textContent = (WEAPON_META[w.id] || {}).code || 'CALIBER: UNKNOWN';
+    if (codeEl) codeEl.textContent = meta.code || 'CALIBER: UNKNOWN';
+    if (rarityEl) { rarityEl.textContent = meta.rarity || 'COMMON'; rarityEl.className = 'equip-rarity ' + (meta.rclass || ''); }
+    if (levelEl) levelEl.textContent = '★ LV.' + (meta.level || 1);
+    if (statusEl) statusEl.textContent = 'OPERATIONAL';
 
-    const firepower = Math.min(100, Math.round(20 + (w.damage * w.pellets / 5) * 80));
-    const precision = Math.max(5, Math.min(100, Math.round(100 - w.spread * 900)));
+    const dmgVal = w.damage * w.pellets;
+    const rpm = Math.round(60 / w.fireRate);
+    const rel = w.reloadTime / 1000;
     const mobility = { pistol: 85, smg: 72, shotgun: 55, sniper: 38 }[w.id] || 60;
-    const capacity = Math.min(100, Math.round((w.maxAmmo / 25) * 100));
+    const accuracy = Math.max(5, Math.min(100, Math.round(100 - w.spread * 900)));
+    const fmtNum = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
     const stats = [
-        ['FIREPOWER', firepower, `DMG ${w.damage}${w.pellets > 1 ? 'x' + w.pellets : ''} (${w.pellets || 1} PELLET${w.pellets > 1 ? 'S' : ''})`],
-        ['PRECISION', precision, w.spread === 0 ? 'SPREAD NONE' : `SPREAD ${w.spread.toFixed(2)}`],
-        ['MOBILITY', mobility, `FIRE RATE ${w.fireRate.toFixed(2)}s`],
-        ['CAPACITY', capacity, `MAG ${w.maxAmmo} / RESERVE ${w.maxReserve} / RELOAD ${(w.reloadTime / 1000).toFixed(2)}s`],
+        ['DAMAGE', fmtNum(dmgVal), clampPct(dmgVal / 6 * 100), `${w.pellets || 1} PELLET${w.pellets > 1 ? 'S' : ''} @ ${fmtNum(w.damage)} DMG`],
+        ['RPM', String(rpm), clampPct(rpm / 900 * 100), `FIRE_INTERVAL ${w.fireRate.toFixed(2)}s`],
+        ['MOBILITY', String(mobility), mobility, 'HANDLING_RATING'],
+        ['ACCURACY', String(accuracy), accuracy, w.spread === 0 ? 'SPREAD NONE' : `SPREAD ${w.spread.toFixed(2)}`],
+        ['RELOAD', rel.toFixed(2) + 's', clampPct(100 - ((rel - 0.6) / 1.2) * 100), 'RELOAD_TIME'],
+        ['AMMO', String(w.maxAmmo), clampPct(w.maxAmmo / 25 * 100), `RESERVE ${w.maxReserve}`],
     ];
     const statsEl = document.getElementById('armory-stats');
     if (statsEl) {
-        statsEl.innerHTML = stats.map(([label, pct, detail]) => `
+        statsEl.innerHTML = stats.map(([label, val, pct, detail]) => `
             <div class="stat-line">
-                <div class="row"><span>${label}</span><span>${pct}%</span></div>
+                <div class="row"><span>${label}</span><span class="val">${val}</span></div>
                 <div class="meter"><span style="width:${pct}%"></span></div>
                 <div class="stat-detail">${detail}</div>
             </div>`).join('');
     }
 
+    const mods = progress.attachments[w.id] || {};
+    if (!ATTACHMENTS[armorySelectedAtt]) armorySelectedAtt = Object.keys(ATTACHMENTS)[0];
     const attEl = document.getElementById('armory-attachments');
     if (attEl) {
-        const mods = progress.attachments[w.id] || {};
         attEl.innerHTML = Object.entries(ATTACHMENTS).map(([key, att]) => {
             const equipped = !!mods[key];
-            const affordable = progress.scrap >= att.cost;
-            const costLabel = equipped ? 'EQUIPPED' : att.cost.toLocaleString('en-US') + '_S';
-            return `<button class="attachment-btn ${equipped ? 'active' : ''}" data-att="${key}" ${(!equipped && !affordable) ? 'disabled' : ''} style="${(!equipped && !affordable) ? 'opacity:0.45;cursor:default;' : ''}">
+            const selected = key === armorySelectedAtt;
+            const cls = 'attachment-btn' + (equipped ? ' equipped' : '') + (selected ? ' selected' : '');
+            return `<button class="${cls}" data-att="${key}" title="${att.desc}">
+                ${equipped ? '<span class="abadge">ON</span>' : ''}
+                <span class="acost ${equipped ? '' : 'unequipped'}">${equipped ? '✓' : att.cost.toLocaleString('en-US') + '_S'}</span>
                 <span class="aico">${att.icon}</span>
-                <span><span class="aname">${att.name}</span><div class="aeffect ${att.negative ? 'negative' : ''}">${att.effect}</div></span>
-                <span class="acost">${costLabel}</span>
+                <span class="aname">${att.name.replace(/_/g, ' ')}</span>
+                <span class="aeffect ${att.negative ? 'negative' : ''}">${att.effect}</span>
             </button>`;
         }).join('');
-        attEl.querySelectorAll('.attachment-btn').forEach(btn => btn.addEventListener('click', () => toggleAttachment(btn.dataset.att)));
+        attEl.querySelectorAll('.attachment-btn').forEach(btn => btn.addEventListener('click', () => {
+            armorySelectedAtt = btn.dataset.att;
+            renderArmory();
+        }));
+    }
+
+    const selAtt = ATTACHMENTS[armorySelectedAtt];
+    const selEquipped = !!(selAtt && mods[armorySelectedAtt]);
+    const selAffordable = !!(selAtt && progress.scrap >= selAtt.cost);
+    const upBtn = document.getElementById('armory-upgrade');
+    if (upBtn) {
+        const attLabel = selAtt ? selAtt.name.replace(/_/g, ' ') : '';
+        if (selEquipped) {
+            upBtn.disabled = true;
+            upBtn.innerHTML = 'MAXED<small>ATTACHMENT_MOUNTED</small>';
+        } else if (selAffordable) {
+            upBtn.disabled = false;
+            upBtn.innerHTML = `UPGRADE<small>${selAtt.cost.toLocaleString('en-US')}_S // MOUNT ${attLabel}</small>`;
+        } else {
+            upBtn.disabled = true;
+            upBtn.innerHTML = `NEED_SCRAP<small>${selAtt ? selAtt.cost.toLocaleString('en-US') + '_S REQUIRED' : ''}</small>`;
+        }
+        upBtn.onclick = () => {
+            if (!selEquipped && selAffordable) toggleAttachment(armorySelectedAtt);
+        };
+    }
+    const eqBtn = document.getElementById('armory-equipped');
+    if (eqBtn) {
+        eqBtn.classList.toggle('active', selEquipped);
+        eqBtn.textContent = selEquipped ? 'EQUIPPED ✓' : 'EQUIPPED';
+        eqBtn.onclick = () => { if (selEquipped) toggleAttachment(armorySelectedAtt); };
+    }
+
+    const cardsEl = document.getElementById('armory-weapon-cards');
+    if (cardsEl) {
+        cardsEl.innerHTML = weapons.map(x => {
+            const xm = WEAPON_META[x.id] || {};
+            return `<button class="equip-card ${x.id === w.id ? 'active' : ''}" data-armory-weapon="${x.id}">
+                <span class="card-thumb">${WEAPON_ART[x.id] || ''}</span>
+                <span><span class="card-name">${x.name}</span><div class="card-meta"><span class="star">★</span>LV.${xm.level || 1} · ${xm.rarity || 'COMMON'}</div></span>
+            </button>`;
+        }).join('');
+        cardsEl.querySelectorAll('[data-armory-weapon]').forEach(btn => btn.addEventListener('click', () => selectWeapon(btn.dataset.armoryWeapon)));
     }
 }
 
 function toggleAttachment(key) {
     const att = ATTACHMENTS[key];
     if (!att) return;
+    armorySelectedAtt = key;
     if (!progress.attachments[armoryWeaponId]) progress.attachments[armoryWeaponId] = {};
     const mods = progress.attachments[armoryWeaponId];
     if (mods[key]) {

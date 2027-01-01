@@ -11,9 +11,9 @@ Both files run offline: Three.js is inlined in each HTML file.
 
 ## Desktop UI (`index.html`)
 
-- **Sidebar start screen** with navigation to the **Black Market** and **Armory**.
+- **Sidebar start screen** with navigation to the **Black Market** and **Equipment**.
 - **Black Market**: buy permanent upgrades with scrap earned from kills.
-- **Armory**: equip attachments per weapon (scope, suppressor, extended mag). Stats shown in the menu come from the live weapon values.
+- **Equipment** (the Armory screen): pick a weapon from the left category list or bottom weapon cards, view its large preview and live stat bars (damage, RPM, mobility, accuracy, reload, ammo), select an attachment tile (thermal scope, suppressor, extended mag), then use the green **UPGRADE** button to buy/mount it or **EQUIPPED** to unequip. Stats shown in the menu come from the live weapon values.
 - **Settings**: mouse sensitivity, volume, and field of view.
 - **Tactical HUD**: radar, health, wave counter, weapon slots, ammo, survival timer, damage direction indicator, and hit markers.
 - **Mission Failed** summary: kills, accuracy, wave reached, and scrap earned.
@@ -54,7 +54,7 @@ The game tries WebGL first. If WebGL is not available, it falls back to a 2D Can
 | RELOAD button | Reload |
 | SPRINT button | Toggle sprint |
 
-`mobile.html` uses an older, simpler UI than `index.html`. It does not have the Black Market, Armory, headshots, or the advanced zombie steering.
+`mobile.html` uses an older, simpler UI than `index.html`. It does not have the Black Market, Equipment, headshots, or the advanced zombie steering.
 
 ## Weapons
 
@@ -65,7 +65,7 @@ The game tries WebGL first. If WebGL is not available, it falls back to a 2D Can
 | Shotgun | 2×3 pellets | Semi | 4 | 16 |
 | Sniper | 5 | Semi | 3 | 12 |
 
-Weapon values above are the base values. Market upgrades and Armory attachments change them in play.
+Weapon values above are the base values. Market upgrades and Equipment attachments change them in play.
 
 ## Progression
 
@@ -76,7 +76,7 @@ Weapon values above are the base values. Market upgrades and Armory attachments 
   - Titan Hull X1 — +25 maximum health.
   - Bandolier V2 — +25% reserve ammo for all weapons.
   - Salvage Rig — +25% scrap earned.
-- **Armory attachments** (per weapon):
+- **Equipment attachments** (per weapon):
   - Thermal Scope — spread reduced by 35%.
   - Suppressor — damage reduced by 10%.
   - Extended Mag — magazine capacity increased by 25%.
@@ -114,7 +114,7 @@ Ammo pickups fill the magazine first, then overflow to reserve.
 | Spawn Interval | 800ms | 600ms | 400ms |
 | Max Zombies Per Wave | 20 | 30 | 45 |
 
-Settings and difficulty reset on reload. Only desktop market/armory progress is saved.
+Settings and difficulty reset on reload. Only desktop market/equipment progress is saved.
 
 ## Project layout
 
